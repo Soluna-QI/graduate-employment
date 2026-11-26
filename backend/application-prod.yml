@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: graduate-employment-system
+
+  datasource:
+    url: jdbc:postgresql://cp-vivid-sun-1e964021.pg2.aidap-global.cn-beijing.volces.com:5432/Database_1767949495759?sslmode=require
+    username: user_7592978537590636563
+    password: d16a3241-36df-443d-9e2a-2fac30df60ff
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  jackson:
+    time-zone: GMT+8
+
+logging:
+  level:
+    root: INFO
+    com.employment: DEBUG
