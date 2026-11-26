@@ -1,6 +1,6 @@
 <template>
   <div class="student-dashboard">
-    <!-- 顶部导航栏 -->
+    <!-- Top Navigation Bar -->
     <header class="header">
       <div class="container">
         <div class="logo">
@@ -27,9 +27,9 @@
       </div>
     </header>
 
-    <!-- 主要内容区域 -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- 侧边栏导航 -->
+      <!-- Sidebar Navigation -->
       <aside class="sidebar">
         <nav class="nav-menu">
           <button
@@ -46,9 +46,9 @@
         </nav>
       </aside>
 
-      <!-- 内容区域 -->
+      <!-- Content Area -->
       <div class="content-area">
-        <!-- 个人信息 -->
+        <!-- Personal Profile -->
         <div v-if="currentTab === 'profile'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -165,7 +165,7 @@
           </div>
         </div>
 
-        <!-- 职位浏览 -->
+        <!-- Browse Positions -->
         <div v-if="currentTab === 'positions'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -250,7 +250,7 @@
           </div>
         </div>
 
-        <!-- 我的投递 -->
+        <!-- My Applications -->
         <div v-if="currentTab === 'applications'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -470,7 +470,7 @@ const applyPosition = async (position) => {
     loadApplications()
   } catch (err) {
     console.error('投递失败:', err)
-    alert('投递失败，请重试')
+    alert(err.response?.data?.message || err.message || '投递失败，请重试')
   }
 }
 
@@ -511,7 +511,7 @@ const acceptInterview = async (id) => {
 const rejectInterview = async (id) => {
   if (confirm('确定要拒绝面试邀请吗？')) {
     try {
-      await applicationApi.cancel(id)
+      await applicationApi.rejectInterview(id)
       alert('已拒绝面试邀请')
       loadApplications()
     } catch (err) {
@@ -560,6 +560,7 @@ const formatTime = (timeStr) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/login')
 }
 </script>

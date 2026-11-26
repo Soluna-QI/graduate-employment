@@ -32,7 +32,7 @@ public class StudentGuidance {
 
     @Column(name = "guidance_type", length = 50)
     @JsonProperty("guidance_type")
-    private String guidanceType; // 就业指导、心理咨询、简历修改、面试技巧等
+    private String guidanceType; // Career guidance, counseling, resume review, interview prep, etc.
 
     @Column(name = "content", columnDefinition = "TEXT")
     @JsonProperty("content")
@@ -40,7 +40,7 @@ public class StudentGuidance {
 
     @Column(name = "follow_up_status", columnDefinition = "TINYINT DEFAULT 1")
     @JsonProperty("follow_up_status")
-    private Integer followUpStatus = 0; // 0-待跟进 1-进行中 2-已完成
+    private Integer followUpStatus = 0; // 0: pending, 1: in progress, 2: completed
 
     @Column(name = "next_follow_time")
     @JsonProperty("next_follow_time")

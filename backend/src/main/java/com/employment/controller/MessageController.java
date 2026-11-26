@@ -4,7 +4,9 @@ import com.employment.entity.Message;
 import com.employment.repository.MessageRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -27,10 +29,15 @@ public class MessageController {
     }
 
     @GetMapping("/my")
-    public ResponseEntity<Map<String, Object>> getMyMessages(@RequestParam Integer userId, @RequestParam String userType) {
+    public ResponseEntity<Map<String, Object>> getMyMessages(
+            @RequestParam Integer userId,
+            @RequestParam(required = false) String userType) {
         Map<String, Object> response = new HashMap<>();
+        List<Message> list = messageRepository.findByUserIdOrderByCreateTimeDesc(userId).stream()
+                .filter(m -> !StringUtils.hasText(userType) || userType.equals(m.getUserType()))
+                .toList();
         response.put("success", true);
-        response.put("data", messageRepository.findByUserIdOrderByCreateTimeDesc(userId));
+        response.put("data", list);
         return ResponseEntity.ok(response);
     }
 
@@ -38,6 +45,18 @@ public class MessageController {
     public ResponseEntity<Map<String, Object>> create(@RequestBody Message message) {
         Map<String, Object> response = new HashMap<>();
         try {
+            if (!StringUtils.hasText(message.getName())) {
+                message.setName("匿名用户");
+            }
+            if (!StringUtils.hasText(message.getEmail())) {
+                message.setEmail("user@campus.local");
+            }
+            if (!StringUtils.hasText(message.getSubject())) {
+                message.setSubject("咨询留言");
+            }
+            if (!StringUtils.hasText(message.getType())) {
+                message.setType("就业问题");
+            }
             Message saved = messageRepository.save(message);
             response.put("success", true);
             response.put("message", "提交成功");
@@ -57,7 +76,7 @@ public class MessageController {
             if (message != null) {
                 message.setReply(request.get("reply"));
                 message.setReplyTime(LocalDateTime.now());
-                message.setReplyBy(request.get("reply_by"));
+                message.setReplyBy(StringUtils.hasText(request.get("reply_by")) ? request.get("reply_by") : "指导教师");
                 message.setIsReplied(1);
                 messageRepository.save(message);
                 response.put("success", true);

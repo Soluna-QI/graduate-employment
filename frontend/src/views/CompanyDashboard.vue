@@ -1,6 +1,6 @@
 <template>
   <div class="company-dashboard">
-    <!-- 顶部导航栏 -->
+    <!-- Top Navigation Bar -->
     <header class="header">
       <div class="container">
         <div class="logo">
@@ -27,9 +27,9 @@
       </div>
     </header>
 
-    <!-- 主要内容区域 -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- 侧边栏导航 -->
+      <!-- Sidebar Navigation -->
       <aside class="sidebar">
         <nav class="nav-menu">
           <button
@@ -46,9 +46,9 @@
         </nav>
       </aside>
 
-      <!-- 内容区域 -->
+      <!-- Content Area -->
       <div class="content-area">
-        <!-- 企业信息 -->
+        <!-- Company Profile -->
         <div v-if="currentTab === 'profile'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -110,7 +110,7 @@
           </div>
         </div>
 
-        <!-- 职位管理 -->
+        <!-- Position Management -->
         <div v-if="currentTab === 'positions'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -181,7 +181,7 @@
             </div>
           </div>
 
-          <!-- 添加/编辑职位弹窗 -->
+          <!-- Add/Edit Position Modal -->
           <div v-if="showAddPosition" class="modal-overlay" @click="showAddPosition = false">
             <div class="modal-content animate-scale-in" @click.stop>
               <div class="modal-header">
@@ -239,7 +239,7 @@
           </div>
         </div>
 
-        <!-- 投递管理 -->
+        <!-- Application Management -->
         <div v-if="currentTab === 'applications'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -249,7 +249,7 @@
             <p>查看和管理求职者的投递申请</p>
           </div>
 
-          <!-- 筛选选项卡 -->
+          <!-- Status Filter Tabs -->
           <div class="status-tabs">
             <button
               v-for="tab in statusTabs"
@@ -325,7 +325,7 @@
                 </div>
               </div>
 
-              <!-- 状态流转操作 -->
+              <!-- Workflow Action Buttons -->
               <div class="status-flow">
                 <div class="flow-title">
                   <span class="icon">📊</span>
@@ -355,7 +355,7 @@
           </div>
         </div>
 
-        <!-- 简历搜索 -->
+        <!-- Resume Search -->
         <div v-if="currentTab === 'search'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -446,7 +446,7 @@
       </div>
     </main>
 
-    <!-- 简历弹窗 -->
+    <!-- Resume Modal -->
     <div v-if="showResumeModal" class="modal-overlay" @click="showResumeModal = false">
       <div class="modal-content resume-modal animate-scale-in" @click.stop>
         <div class="modal-header">
@@ -540,7 +540,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { companyApi, positionApi, applicationApi, studentApi } from '../api'
 
@@ -740,26 +740,26 @@ const updateApplicationStatus = async (app, newStatus) => {
 
 const getStatusActions = (currentStatus) => {
   const actions = {
-    1: [ // 待处理
+    1: [ // Pending
       { status: 2, label: '标记已查看', icon: '👁️', class: 'btn-viewed' },
       { status: 3, label: '发送面试邀请', icon: '📧', class: 'btn-interview' },
       { status: 6, label: '拒绝', icon: '❌', class: 'btn-reject' }
     ],
-    2: [ // 已查看
+    2: [ // Viewed
       { status: 3, label: '发送面试邀请', icon: '📧', class: 'btn-interview' },
       { status: 6, label: '拒绝', icon: '❌', class: 'btn-reject' }
     ],
-    3: [ // 面试邀请
+    3: [ // Interview invited
       { status: 4, label: '确认面试', icon: '✅', class: 'btn-confirm' },
       { status: 5, label: '录用', icon: '🎉', class: 'btn-hire' },
       { status: 6, label: '拒绝', icon: '❌', class: 'btn-reject' }
     ],
-    4: [ // 面试已接受
+    4: [ // Interview accepted
       { status: 5, label: '录用', icon: '🎉', class: 'btn-hire' },
       { status: 6, label: '拒绝', icon: '❌', class: 'btn-reject' }
     ],
-    5: [], // 已录用
-    6: [ // 已拒绝
+    5: [], // Hired
+    6: [ // Rejected
       { status: 2, label: '重新考虑', icon: '🔄', class: 'btn-reconsider' }
     ]
   }
@@ -847,6 +847,7 @@ const formatTime = (timeStr) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/login')
 }
 </script>
@@ -1570,7 +1571,7 @@ const logout = () => {
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
-/* 简历弹窗样式 */
+/* Resume preview modal styles */
 .resume-modal {
   max-width: 800px;
   max-height: 90vh;
@@ -1699,7 +1700,7 @@ const logout = () => {
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
-/* 投递管理增强样式 */
+/* Application management styles */
 .status-tabs {
   display: flex;
   gap: 10px;

@@ -66,8 +66,18 @@ public class AnnouncementController {
     public ResponseEntity<Map<String, Object>> update(@PathVariable Integer id, @RequestBody Announcement announcement) {
         Map<String, Object> response = new HashMap<>();
         try {
-            announcement.setId(id);
-            Announcement updated = announcementRepository.save(announcement);
+            Announcement existing = announcementRepository.findById(id).orElse(null);
+            if (existing == null) {
+                response.put("success", false);
+                response.put("message", "公告不存在");
+                return ResponseEntity.status(404).body(response);
+            }
+            if (announcement.getTitle() != null) existing.setTitle(announcement.getTitle());
+            if (announcement.getCategory() != null) existing.setCategory(announcement.getCategory());
+            if (announcement.getContent() != null) existing.setContent(announcement.getContent());
+            if (announcement.getIsTop() != null) existing.setIsTop(announcement.getIsTop());
+            if (announcement.getStatus() != null) existing.setStatus(announcement.getStatus());
+            Announcement updated = announcementRepository.save(existing);
             response.put("success", true);
             response.put("message", "更新成功");
             response.put("data", updated);

@@ -17,23 +17,19 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 
 /**
- * 安全配置类 - 包含CSRF、认证、授权等安全功能
+ * Spring Security configuration: CORS, stateless session management, password encoder, and security headers.
  */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
-    /**
-     * 密码编码器
-     */
+    /** Password encoder bean using BCrypt. */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * CSRF Token仓库
-     */
+    /** Cookie-based CSRF token repository bean. */
     @Bean
     public CsrfTokenRepository csrfTokenRepository() {
         CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
@@ -42,47 +38,44 @@ public class SecurityConfig {
         return repository;
     }
 
-    /**
-     * 安全过滤器链
-     */
+    /** HTTP security filter chain configuration. */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            // CORS配置
+            // Configure CORS policy
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-            // 禁用默认登录页面
+            // Disable default Spring form login page
             .formLogin(form -> form
                 .disable()
             )
 
-            // 禁用默认登出
+            // Disable default logout endpoint
             .logout(logout -> logout
                 .disable()
             )
 
-            // 配置请求授权
+            // Permit API and SPA routes (stateless API gateway mode)
             .authorizeHttpRequests(auth -> auth
-                // 允许访问所有请求（简化权限控制）
                 .anyRequest().permitAll()
             )
 
-            // CSRF配置（禁用CSRF）
+            // Disable CSRF for stateless JSON REST APIs
             .csrf(csrf -> csrf.disable())
 
-            // Session管理（无状态）
+            // Use stateless session policy
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
 
-            // 禁用X-Frame-Options（允许iframe嵌套）
+            // Allow same-origin framing (required for H2 console)
             .headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin())
             )
 
-            // 启用安全头
+            // Configure security response headers
             .headers(headers -> headers
-                .xssProtection(xss -> xss.disable()) // 现代浏览器已内置XSS防护
+                .xssProtection(xss -> xss.disable()) // Disabled legacy header in favor of modern browser CSP
                 .contentSecurityPolicy(csp -> csp
                     .policyDirectives("default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:")
                 )
@@ -91,9 +84,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /**
-     * CORS配置源
-     */
+    /** CORS configuration source. */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();

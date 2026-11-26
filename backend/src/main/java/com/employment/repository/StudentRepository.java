@@ -13,7 +13,7 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
     Optional<Student> findByStudentId(String studentId);
     Optional<Student> findByEmail(String email);
 
-    // 搜索学生简历（供企业使用）
+    // Search student resumes for companies
     @Query("SELECT s FROM Student s WHERE " +
            "(:name IS NULL OR s.name LIKE %:name%) AND " +
            "(:major IS NULL OR s.major LIKE %:major%) AND " +

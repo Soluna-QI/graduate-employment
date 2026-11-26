@@ -9,7 +9,7 @@ public class EmploymentSystemApplication {
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(EmploymentSystemApplication.class);
         Environment env = app.run(args).getEnvironment();
-        String port = env.getProperty("server.port", "5000");
+        String port = env.getProperty("server.port", "8080");
         
         System.out.println("========================================");
         System.out.println("毕业生就业管理系统后端服务已启动！");

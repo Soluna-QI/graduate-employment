@@ -11,7 +11,7 @@ import org.springframework.util.StringUtils;
 import java.io.IOException;
 
 /**
- * 安全过滤器 - 防止XSS、SQL注入等攻击
+ * Security servlet filter that checks request parameters against XSS and SQL injection patterns.
  */
 @Component
 public class SecurityFilter implements Filter {
@@ -47,7 +47,7 @@ public class SecurityFilter implements Filter {
 
         String path = httpRequest.getRequestURI();
 
-        // 检查是否是白名单路径
+        // Skip parameter inspection for allowlisted routes
         boolean isAllowedPath = false;
         for (String allowedPath : ALLOWED_PATHS) {
             if (path.startsWith(allowedPath)) {
@@ -56,7 +56,7 @@ public class SecurityFilter implements Filter {
             }
         }
 
-        // 如果不是白名单路径，检查所有参数
+        // Validate query/form parameters for non-allowlisted paths
         if (!isAllowedPath) {
             try {
                 checkRequestParameters(httpRequest);
@@ -70,22 +70,19 @@ public class SecurityFilter implements Filter {
             }
         }
 
-        // 继续执行过滤器链
+        // Proceed down the filter chain
         chain.doFilter(request, response);
     }
 
-    /**
-     * 检查请求参数是否包含恶意内容
-     */
+    /** Inspect all query/form parameter names and values for suspicious payloads. */
     private void checkRequestParameters(HttpServletRequest request) {
-        // 检查所有参数
         request.getParameterMap().forEach((key, values) -> {
-            // 检查参数名
+            // Validate parameter name
             if (containsMaliciousContent(key)) {
                 throw new SecurityException("请求参数包含非法字符");
             }
 
-            // 检查参数值
+            // Validate parameter values
             for (String value : values) {
                 if (StringUtils.hasText(value) && containsMaliciousContent(value)) {
                     throw new SecurityException("请求参数包含非法字符");
@@ -94,30 +91,24 @@ public class SecurityFilter implements Filter {
         });
     }
 
-    /**
-     * 检查字符串是否包含恶意内容
-     */
+    /** Return true if a parameter string matches SQLi or XSS rules. */
     private boolean containsMaliciousContent(String value) {
-        // 检查SQL注入
         if (ValidationUtils.containsSqlInjection(value)) {
             return true;
         }
-
-        // 检查XSS攻击
         if (XssUtils.containsXss(value)) {
             return true;
         }
-
         return false;
     }
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-        // 初始化
+        // No initialization required
     }
 
     @Override
     public void destroy() {
-        // 销毁
+        // No cleanup required
     }
 }

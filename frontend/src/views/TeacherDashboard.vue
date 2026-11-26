@@ -1,6 +1,6 @@
 <template>
   <div class="teacher-dashboard">
-    <!-- 顶部导航栏 -->
+    <!-- Top Navigation Bar -->
     <header class="header">
       <div class="container">
         <div class="logo">
@@ -27,9 +27,9 @@
       </div>
     </header>
 
-    <!-- 主要内容区域 -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- 侧边栏导航 -->
+      <!-- Sidebar Navigation -->
       <aside class="sidebar">
         <nav class="nav-menu">
           <button
@@ -46,9 +46,9 @@
         </nav>
       </aside>
 
-      <!-- 内容区域 -->
+      <!-- Content Area -->
       <div class="content-area">
-        <!-- 学生就业追踪 -->
+        <!-- Student Employment Tracking -->
         <div v-if="currentTab === 'students'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -58,7 +58,7 @@
             <p>跟踪所负责班级学生的就业情况</p>
           </div>
 
-          <!-- 筛选区域 -->
+          <!-- Filter Bar -->
           <div class="filter-section">
             <div class="filter-row">
               <select v-model="filterClass" @change="loadStudents" class="filter-select">
@@ -79,7 +79,7 @@
             </div>
           </div>
 
-          <!-- 学生列表 -->
+          <!-- Student Table -->
           <div class="data-table-container">
             <table class="data-table">
               <thead>
@@ -133,7 +133,7 @@
           </div>
         </div>
 
-        <!-- 就业指导批注 -->
+        <!-- Student Guidance Notes -->
         <div v-if="currentTab === 'guidance-notes'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -191,7 +191,7 @@
           </div>
         </div>
 
-        <!-- 就业指导发布 -->
+        <!-- Guidance Articles Publishing -->
         <div v-if="currentTab === 'guidance'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -246,7 +246,7 @@
           </div>
         </div>
 
-        <!-- 就业报表 -->
+        <!-- Employment Reports -->
         <div v-if="currentTab === 'reports'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -293,7 +293,7 @@
           </div>
         </div>
 
-        <!-- 留言管理 -->
+        <!-- Student Message Management -->
         <div v-if="currentTab === 'messages'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -340,7 +340,7 @@
           </div>
         </div>
 
-        <!-- 个人设置 -->
+        <!-- Profile Settings -->
         <div v-if="currentTab === 'settings'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -395,7 +395,7 @@
       </div>
     </main>
 
-    <!-- 添加指导弹窗 -->
+    <!-- Add Guidance Modal -->
     <div v-if="showGuidanceModal" class="modal-overlay" @click="showGuidanceModal = false">
       <div class="modal-content animate-scale-in" @click.stop>
         <div class="modal-header">
@@ -436,7 +436,7 @@
       </div>
     </div>
 
-    <!-- 发布文章弹窗 -->
+    <!-- Publish Article Modal -->
     <div v-if="showGuidanceForm" class="modal-overlay" @click="showGuidanceForm = false">
       <div class="modal-content large animate-scale-in" @click.stop>
         <div class="modal-header">
@@ -485,7 +485,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { teacherApi, studentApi, guidanceApi, messageApi } from '../api'
+import { teacherApi, studentApi, guidanceApi, messageApi, employmentRecordApi } from '../api'
 
 const router = useRouter()
 
@@ -592,7 +592,7 @@ const loadStudents = async () => {
     const res = await studentApi.getAll()
     if (res.success && res.data) {
       students.value = res.data
-      // 提取班级列表
+      // Extract unique class list from student records
       const classes = [...new Set(res.data.map(s => s.class).filter(Boolean))]
       classList.value = classes.map((c, i) => ({ id: i + 1, name: c }))
     }
@@ -640,7 +640,7 @@ const loadReports = async () => {
     if (res.success && res.data) {
       reports.value = res.data
     } else {
-      // 计算本地统计
+      // Fallback local cohort summary calculation
       const total = students.value.length
       const employed = students.value.filter(s => s.status === 2).length
       const seeking = students.value.filter(s => s.status === 1).length
@@ -669,7 +669,7 @@ const switchTab = (key) => {
 }
 
 const searchStudents = () => {
-  // 搜索通过 computed 实现
+  // Filtering is handled via computed property
 }
 
 const toggleSelectAll = () => {
@@ -725,11 +725,26 @@ const submitGuidance = async () => {
   }
 }
 
-const recordEmployment = (student) => {
+const recordEmployment = async (student) => {
   const company = prompt('请输入就业公司名称：')
-  if (company) {
-    alert(`已记录 ${student.name} 就业于 ${company}`)
-    loadReports()
+  if (!company) return
+  try {
+    await employmentRecordApi.create({
+      student_id: student.id,
+      student_name: student.name,
+      company_id: 1,
+      company_name: company.trim(),
+      position_id: 1,
+      position_name: '校招录用岗位',
+      teacher_id: userInfo.value.id,
+      teacher_name: userInfo.value.name,
+      remarks: '由教师端登记就业去向'
+    })
+    alert(`已记录 ${student.name} 就业于 ${company.trim()}`)
+    await loadStudents()
+    await loadReports()
+  } catch (err) {
+    alert('登记失败：' + (err.response?.data?.message || err.message))
   }
 }
 
@@ -870,6 +885,7 @@ const formatTime = (time) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/')
 }
 </script>
@@ -1066,7 +1082,7 @@ const logout = () => {
   font-size: 1.1rem;
 }
 
-/* 筛选区域 */
+/* Filter bar */
 .filter-section {
   background: white;
   padding: 1.5rem;
@@ -1125,7 +1141,7 @@ const logout = () => {
   outline: none;
 }
 
-/* 数据表格 */
+/* Data table */
 .data-table-container {
   background: white;
   border-radius: 20px;
@@ -1226,7 +1242,7 @@ const logout = () => {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* 空状态 */
+/* Empty state */
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
@@ -1251,7 +1267,7 @@ const logout = () => {
   margin-bottom: 1.5rem;
 }
 
-/* 指导批注列表 */
+/* Guidance notes list */
 .guidance-list {
   display: flex;
   flex-direction: column;
@@ -1374,7 +1390,7 @@ const logout = () => {
 .btn-delete { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
 .btn-delete:hover { background: rgba(239, 68, 68, 0.2); }
 
-/* 添加按钮 */
+/* Add button */
 .add-btn {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -1396,7 +1412,7 @@ const logout = () => {
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
-/* 文章网格 */
+/* Articles grid */
 .article-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -1480,7 +1496,7 @@ const logout = () => {
   gap: 0.5rem;
 }
 
-/* 统计卡片 */
+/* Stat cards */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1520,7 +1536,7 @@ const logout = () => {
   font-size: 0.9rem;
 }
 
-/* 图表区域 */
+/* Charts section */
 .chart-section {
   background: white;
   border-radius: 16px;
@@ -1568,7 +1584,7 @@ const logout = () => {
   color: #64748b;
 }
 
-/* 留言列表 */
+/* Messages list */
 .message-list {
   display: flex;
   flex-direction: column;
@@ -1672,7 +1688,7 @@ const logout = () => {
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
-/* 设置页面 */
+/* Settings panel */
 .settings-card {
   background: white;
   border-radius: 20px;
@@ -1861,7 +1877,7 @@ const logout = () => {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
-/* 动画 */
+/* Animations */
 .animate-slide-left {
   animation: slideLeft 0.3s ease-out both;
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="admin-dashboard">
-    <!-- 顶部导航栏 -->
+    <!-- Top Navigation Bar -->
     <header class="header">
       <div class="container">
         <div class="logo">
@@ -27,9 +27,9 @@
       </div>
     </header>
 
-    <!-- 主要内容区域 -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- 侧边栏导航 -->
+      <!-- Sidebar Navigation -->
       <aside class="sidebar">
         <nav class="nav-menu">
           <button
@@ -46,9 +46,9 @@
         </nav>
       </aside>
 
-      <!-- 内容区域 -->
+      <!-- Content Area -->
       <div class="content-area">
-        <!-- 企业审核 -->
+        <!-- Company Qualification Audit -->
         <div v-if="currentTab === 'audit'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -131,7 +131,7 @@
           </div>
         </div>
 
-        <!-- 用户管理 -->
+        <!-- User Management -->
         <div v-if="currentTab === 'users'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -193,7 +193,7 @@
           </div>
         </div>
 
-        <!-- 数据字典管理 -->
+        <!-- Dictionary Management -->
         <div v-if="currentTab === 'dictionary'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -214,7 +214,7 @@
             </button>
           </div>
 
-          <!-- 学院管理 -->
+          <!-- College Management -->
           <div v-if="dictType === 'college'" class="dict-section">
             <div class="section-header">
               <h3>学院列表</h3>
@@ -259,7 +259,7 @@
             </div>
           </div>
 
-          <!-- 专业管理 -->
+          <!-- Major Management -->
           <div v-if="dictType === 'major'" class="dict-section">
             <div class="section-header">
               <h3>专业列表</h3>
@@ -308,7 +308,7 @@
             </div>
           </div>
 
-          <!-- 班级管理 -->
+          <!-- Class Management -->
           <div v-if="dictType === 'class'" class="dict-section">
             <div class="section-header">
               <h3>班级列表</h3>
@@ -358,7 +358,7 @@
           </div>
         </div>
 
-        <!-- 数据统计 -->
+        <!-- System Statistics -->
         <div v-if="currentTab === 'statistics'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -431,7 +431,7 @@
           </div>
         </div>
 
-        <!-- 系统设置 -->
+        <!-- System Settings -->
         <div v-if="currentTab === 'settings'" class="tab-content animate-fade-in">
           <div class="page-header">
             <h1>
@@ -504,7 +504,7 @@
       </div>
     </main>
 
-    <!-- 编辑弹窗 -->
+    <!-- Edit Modal -->
     <div v-if="showEditModal" class="modal-overlay" @click="showEditModal = false">
       <div class="modal-content animate-scale-in" @click.stop>
         <div class="modal-header">
@@ -537,7 +537,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { adminApi, studentApi, companyApi, teacherApi } from '../api'
+import { adminApi, studentApi, companyApi, teacherApi, logApi } from '../api'
 
 const router = useRouter()
 
@@ -636,9 +636,44 @@ const loadUserInfo = () => {
 
 const loadStats = async () => {
   try {
-    const res = await adminApi.getStatistics()
-    if (res.success && res.data) {
-      stats.value = res.data
+    const [statRes, stuRes, logRes] = await Promise.all([
+      adminApi.getStatistics(),
+      studentApi.getAll(),
+      logApi.getAll({ page: 0, size: 6 })
+    ])
+    if (statRes.success && statRes.data) {
+      stats.value = statRes.data
+    }
+    const stuList = stuRes.data || []
+    const totalStudents = stuList.length || 1
+    const countStatus = (code) => stuList.filter(s => s.status === code).length
+    const statusMap = [
+      { label: '已就业', code: 2 },
+      { label: '求职中', code: 1 },
+      { label: '考研', code: 3 },
+      { label: '其他', code: 4 }
+    ]
+    employmentStats.value = statusMap.map(item => {
+      const count = countStatus(item.code)
+      return {
+        label: item.label,
+        count,
+        percent: Math.round((count / totalStudents) * 100)
+      }
+    })
+    const totalUsers = (stats.value.students + stats.value.companies + stats.value.teachers) || 1
+    userRoleStats.value = [
+      { label: '学生', count: stats.value.students, percent: Math.round((stats.value.students / totalUsers) * 100) },
+      { label: '企业', count: stats.value.companies, percent: Math.round((stats.value.companies / totalUsers) * 100) },
+      { label: '教师', count: stats.value.teachers, percent: Math.round((stats.value.teachers / totalUsers) * 100) }
+    ]
+    const logs = logRes?.data || []
+    if (logs.length > 0) {
+      recentActivities.value = logs.slice(0, 6).map(l => ({
+        icon: l.userType === 'company' ? '🏢' : l.userType === 'teacher' ? '👨‍🏫' : l.userType === 'admin' ? '✅' : '👨‍🎓',
+        text: l.description || l.operation,
+        time: formatTime(l.create_time || l.createTime)
+      }))
     }
   } catch (err) {
     console.error('加载统计数据失败:', err)
@@ -670,7 +705,7 @@ const loadUsers = async () => {
         res = await teacherApi.getAll()
         break
       case 'admin':
-        res = { success: true, data: [userInfo.value] }
+        res = await adminApi.getAll()
         break
     }
     if (res.success && res.data) {
@@ -683,19 +718,19 @@ const loadUsers = async () => {
 
 const loadDictionaries = async () => {
   try {
-    // 加载学院
+    // Load colleges
     const collegeRes = await adminApi.getColleges()
     if (collegeRes.success && collegeRes.data) {
       collegeList.value = collegeRes.data
     }
     
-    // 加载专业
+    // Load majors
     const majorRes = await adminApi.getMajors()
     if (majorRes.success && majorRes.data) {
       majorList.value = majorRes.data
     }
     
-    // 加载班级
+    // Load classes
     const classRes = await adminApi.getClasses()
     if (classRes.success && classRes.data) {
       classList.value = classRes.data
@@ -842,6 +877,7 @@ const formatTime = (time) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/')
 }
 </script>
@@ -852,7 +888,7 @@ const logout = () => {
   background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
 }
 
-/* 与CompanyDashboard保持一致的样式 */
+/* Layout styles shared with CompanyDashboard */
 .header {
   background: linear-gradient(135deg, #059669 0%, #047857 100%);
   padding: 0 20px;

@@ -82,8 +82,13 @@ public class CollegeController {
                 return ResponseEntity.status(404).body(response);
             }
 
-            college.setId(id);
-            College updatedCollege = collegeRepository.save(college);
+            if (college.getName() != null) existingCollege.setName(college.getName());
+            if (college.getCode() != null) existingCollege.setCode(college.getCode());
+            if (college.getDescription() != null) existingCollege.setDescription(college.getDescription());
+            if (college.getDean() != null) existingCollege.setDean(college.getDean());
+            if (college.getPhone() != null) existingCollege.setPhone(college.getPhone());
+            if (college.getStatus() != null) existingCollege.setStatus(college.getStatus());
+            College updatedCollege = collegeRepository.save(existingCollege);
             response.put("success", true);
             response.put("message", "更新学院成功");
             response.put("data", updatedCollege);

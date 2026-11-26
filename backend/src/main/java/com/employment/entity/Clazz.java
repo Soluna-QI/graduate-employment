@@ -1,5 +1,6 @@
 package com.employment.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -14,6 +15,7 @@ public class Clazz {
     private Integer id;
 
     @Column(name = "major_id", nullable = false)
+    @JsonAlias({"major_id"})
     private Integer majorId;
 
     @Column(nullable = false, length = 50)

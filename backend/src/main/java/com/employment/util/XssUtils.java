@@ -5,40 +5,22 @@ import org.springframework.util.StringUtils;
 import java.util.regex.Pattern;
 
 /**
- * XSS防护工具类
+ * XSS sanitization and detection helpers.
  */
 public class XssUtils {
 
     private static final Pattern[] XSS_PATTERNS = {
-            // 脚本标签
-            Pattern.compile("<script[^>]*>.*?</script>", Pattern.CASE_INSENSITIVE),
-            Pattern.compile("src[\r\n]*=[\r\n]*\\\'(.*?)\\\'", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("src[\r\n]*=[\r\n]*\\\"(.*?)\\\"", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            // JavaScript事件
-            Pattern.compile("eval\\((.*?)\\)", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("expression\\((.*?)\\)", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
+            Pattern.compile("<script[^>]*>.*?</script>", Pattern.CASE_INSENSITIVE | Pattern.DOTALL),
+            Pattern.compile("<\\s*script", Pattern.CASE_INSENSITIVE),
+            Pattern.compile("<\\s*iframe", Pattern.CASE_INSENSITIVE),
             Pattern.compile("javascript:", Pattern.CASE_INSENSITIVE),
             Pattern.compile("vbscript:", Pattern.CASE_INSENSITIVE),
-            Pattern.compile("onload(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("onerror(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("onclick(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("onmouseover(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("onfocus(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("onblur(.*?)=", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE | Pattern.DOTALL),
-            // 特殊字符
-            Pattern.compile("<", Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile(">", Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("\\(", Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("\\)", Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("\"", Pattern.MULTILINE | Pattern.DOTALL),
-            Pattern.compile("'", Pattern.MULTILINE | Pattern.DOTALL),
-            // SQL注入相关
-            Pattern.compile("(?i)(select|update|delete|insert|drop|truncate|alter|create|exec|execute|union)\\s+", Pattern.MULTILINE | Pattern.DOTALL)
+            Pattern.compile("eval\\s*\\(", Pattern.CASE_INSENSITIVE),
+            Pattern.compile("expression\\s*\\(", Pattern.CASE_INSENSITIVE),
+            Pattern.compile("on(load|error|click|mouseover|focus|blur)\\s*=", Pattern.CASE_INSENSITIVE)
     };
 
-    /**
-     * 清理XSS攻击字符串
-     */
+    /** Sanitize potentially unsafe HTML/JS strings. */
     public static String cleanXss(String value) {
         if (!StringUtils.hasText(value)) {
             return value;
@@ -46,11 +28,11 @@ public class XssUtils {
 
         String cleanValue = value;
 
-        // 移除HTML标签
+        // Escape angle brackets
         cleanValue = cleanValue.replaceAll("<", "&lt;");
         cleanValue = cleanValue.replaceAll(">", "&gt;");
 
-        // 移除JavaScript关键字
+        // Strip matching XSS patterns
         for (Pattern pattern : XSS_PATTERNS) {
             cleanValue = pattern.matcher(cleanValue).replaceAll("");
         }
@@ -58,9 +40,7 @@ public class XssUtils {
         return cleanValue;
     }
 
-    /**
-     * 清理字符串中的危险字符（用于数据库存储）
-     */
+    /** Escape SQL quotes and backslashes for raw storage. */
     public static String cleanForDb(String value) {
         if (!StringUtils.hasText(value)) {
             return value;
@@ -68,7 +48,7 @@ public class XssUtils {
 
         String cleanValue = value;
 
-        // 移除SQL注入相关的危险字符
+        // Escape SQL-sensitive characters
         cleanValue = cleanValue.replaceAll("'", "''");
         cleanValue = cleanValue.replaceAll("\"", "\"\"");
         cleanValue = cleanValue.replaceAll("\\\\", "\\\\\\\\");
@@ -76,9 +56,7 @@ public class XssUtils {
         return cleanValue;
     }
 
-    /**
-     * 验证是否包含XSS攻击代码
-     */
+    /** Check whether input matches any XSS signature. */
     public static boolean containsXss(String value) {
         if (!StringUtils.hasText(value)) {
             return false;
@@ -93,24 +71,17 @@ public class XssUtils {
         return false;
     }
 
-    /**
-     * 清理用户输入（主要用于登录、注册等场景）
-     */
+    /** Trim and sanitize user-supplied form input. */
     public static String sanitizeInput(String value) {
         if (!StringUtils.hasText(value)) {
             return value;
         }
 
-        // 去除首尾空格
+        // Trim leading and trailing whitespace
         String cleanValue = value.trim();
 
-        // 移除危险字符
-        cleanValue = cleanValue.replaceAll("<", "");
-        cleanValue = cleanValue.replaceAll(">", "");
-        cleanValue = cleanValue.replaceAll("\"", "");
-        cleanValue = cleanValue.replaceAll("'", "");
-        cleanValue = cleanValue.replaceAll(";", "");
-        cleanValue = cleanValue.replaceAll("--", "");
+        // Remove unsafe script fragments
+        cleanValue = cleanXss(cleanValue);
 
         return cleanValue;
     }

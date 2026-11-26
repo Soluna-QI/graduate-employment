@@ -66,8 +66,18 @@ public class EmploymentInfoController {
     public ResponseEntity<Map<String, Object>> update(@PathVariable Integer id, @RequestBody EmploymentInfo info) {
         Map<String, Object> response = new HashMap<>();
         try {
-            info.setId(id);
-            EmploymentInfo updated = employmentInfoRepository.save(info);
+            EmploymentInfo existing = employmentInfoRepository.findById(id).orElse(null);
+            if (existing == null) {
+                response.put("success", false);
+                response.put("message", "信息不存在");
+                return ResponseEntity.status(404).body(response);
+            }
+            if (info.getTitle() != null) existing.setTitle(info.getTitle());
+            if (info.getInfoType() != null) existing.setInfoType(info.getInfoType());
+            if (info.getContent() != null) existing.setContent(info.getContent());
+            if (info.getCoverImage() != null) existing.setCoverImage(info.getCoverImage());
+            if (info.getStatus() != null) existing.setStatus(info.getStatus());
+            EmploymentInfo updated = employmentInfoRepository.save(existing);
             response.put("success", true);
             response.put("message", "更新成功");
             response.put("data", updated);

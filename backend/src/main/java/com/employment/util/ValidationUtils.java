@@ -4,7 +4,7 @@ import org.springframework.util.StringUtils;
 import java.util.regex.Pattern;
 
 /**
- * 输入验证工具类
+ * Input validation utility helpers.
  */
 public class ValidationUtils {
 
@@ -14,9 +14,11 @@ public class ValidationUtils {
     private static final Pattern STUDENT_ID_PATTERN = Pattern.compile("^\\d{8,12}$");
     private static final Pattern USERNAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_]{4,20}$");
 
-    /**
-     * 验证邮箱格式
-     */
+    private static final Pattern SQLI_PATTERN = Pattern.compile(
+            "(?i)(\\bunion\\s+(all\\s+)?select\\b|\\b(or|and)\\s+['\"]?\\d+['\"]?\\s*=\\s*['\"]?\\d+['\"]?|;\\s*(drop|truncate|delete|alter)\\b|--\\s|\\/\\*.*?\\*\\/|document\\.cookie)"
+    );
+
+    /** Validate email format. */
     public static boolean isValidEmail(String email) {
         if (!StringUtils.hasText(email)) {
             return false;
@@ -24,9 +26,7 @@ public class ValidationUtils {
         return EMAIL_PATTERN.matcher(email).matches();
     }
 
-    /**
-     * 验证手机号格式
-     */
+    /** Validate Chinese mobile phone number format. */
     public static boolean isValidPhone(String phone) {
         if (!StringUtils.hasText(phone)) {
             return false;
@@ -34,9 +34,7 @@ public class ValidationUtils {
         return PHONE_PATTERN.matcher(phone).matches();
     }
 
-    /**
-     * 验证密码强度（6-20位，必须包含字母和数字）
-     */
+    /** Validate password strength (6-20 characters, must contain letters and digits). */
     public static boolean isValidPassword(String password) {
         if (!StringUtils.hasText(password)) {
             return false;
@@ -44,9 +42,7 @@ public class ValidationUtils {
         return PASSWORD_PATTERN.matcher(password).matches();
     }
 
-    /**
-     * 验证学号格式（8-12位数字）
-     */
+    /** Validate student ID format (8-12 digits). */
     public static boolean isValidStudentId(String studentId) {
         if (!StringUtils.hasText(studentId)) {
             return false;
@@ -54,9 +50,7 @@ public class ValidationUtils {
         return STUDENT_ID_PATTERN.matcher(studentId).matches();
     }
 
-    /**
-     * 验证用户名格式（4-20位字母、数字、下划线）
-     */
+    /** Validate username format (4-20 alphanumeric or underscore characters). */
     public static boolean isValidUsername(String username) {
         if (!StringUtils.hasText(username)) {
             return false;
@@ -64,9 +58,7 @@ public class ValidationUtils {
         return USERNAME_PATTERN.matcher(username).matches();
     }
 
-    /**
-     * 检查字符串长度
-     */
+    /** Validate string length bounds. */
     public static boolean isValidLength(String value, int minLength, int maxLength) {
         if (!StringUtils.hasText(value)) {
             return false;
@@ -75,41 +67,20 @@ public class ValidationUtils {
         return length >= minLength && length <= maxLength;
     }
 
-    /**
-     * 检查字符串是否为空
-     */
+    /** Check whether a string is null or blank. */
     public static boolean isEmpty(String value) {
         return !StringUtils.hasText(value);
     }
 
-    /**
-     * 检查字符串是否包含SQL注入关键字
-     */
+    /** Detect common SQL injection signatures while allowing normal words like create/update/select. */
     public static boolean containsSqlInjection(String value) {
         if (!StringUtils.hasText(value)) {
             return false;
         }
-
-        String lowerValue = value.toLowerCase();
-        String[] sqlKeywords = {
-            "select", "insert", "update", "delete", "drop",
-            "truncate", "alter", "create", "exec", "execute",
-            "union", "script", "alert", "onerror", "onclick",
-            "document.cookie", "eval(", "javascript:", "vbscript:"
-        };
-
-        for (String keyword : sqlKeywords) {
-            if (lowerValue.contains(keyword)) {
-                return true;
-            }
-        }
-
-        return false;
+        return SQLI_PATTERN.matcher(value).find();
     }
 
-    /**
-     * 验证数字范围
-     */
+    /** Validate inclusive integer range. */
     public static boolean isValidRange(Integer value, int min, int max) {
         if (value == null) {
             return false;
@@ -117,16 +88,12 @@ public class ValidationUtils {
         return value >= min && value <= max;
     }
 
-    /**
-     * 验证是否为正数
-     */
+    /** Check whether integer value is strictly positive. */
     public static boolean isPositive(Integer value) {
         return value != null && value > 0;
     }
 
-    /**
-     * 验证ID是否有效（大于0的整数）
-     */
+    /** Check whether entity ID is a positive integer. */
     public static boolean isValidId(Integer id) {
         return id != null && id > 0;
     }

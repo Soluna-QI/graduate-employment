@@ -57,4 +57,9 @@ public class ApplicationDTO {
 
     @JsonProperty("status_name")
     private String statusName;
+
+    @JsonProperty("resume_file")
+    public String getResumeFile() {
+        return resume;
+    }
 }

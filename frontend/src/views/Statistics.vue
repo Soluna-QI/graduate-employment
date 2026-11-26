@@ -1,11 +1,15 @@
 <template>
   <div class="statistics-container">
     <div class="page-header">
+      <div class="top-nav-links">
+        <router-link to="/" class="back-home-link">← 返回首页</router-link>
+        <router-link to="/positions" class="back-home-link">浏览职位 →</router-link>
+      </div>
       <h1 class="page-title">数据统计中心</h1>
       <p class="page-subtitle">实时监控就业数据，辅助决策分析</p>
     </div>
 
-    <!-- 总体统计卡片 -->
+    <!-- Overview Stat Cards -->
     <div class="overview-cards">
       <div class="stat-card" v-for="(item, index) in overviewData" :key="index"
            :style="{ animationDelay: index * 0.1 + 's' }">
@@ -19,9 +23,9 @@
       </div>
     </div>
 
-    <!-- 图表区域 -->
+    <!-- Charts Section -->
     <div class="charts-section">
-      <!-- 就业率饼图 -->
+      <!-- Employment Rate Pie Chart -->
       <div class="chart-card">
         <h3 class="chart-title">就业率统计</h3>
         <div class="chart-content">
@@ -34,7 +38,7 @@
         </div>
       </div>
 
-      <!-- 学院就业率对比柱状图 -->
+      <!-- College Employment Rate Bar Chart -->
       <div class="chart-card">
         <h3 class="chart-title">学院就业率对比</h3>
         <div class="chart-content">
@@ -42,7 +46,7 @@
         </div>
       </div>
 
-      <!-- 专业就业率对比柱状图 -->
+      <!-- Major Employment Rate Bar Chart -->
       <div class="chart-card">
         <h3 class="chart-title">专业就业率对比</h3>
         <div class="chart-content">
@@ -50,7 +54,7 @@
         </div>
       </div>
 
-      <!-- 职位分布饼图 -->
+      <!-- Job Type Distribution Pie Chart -->
       <div class="chart-card">
         <h3 class="chart-title">职位类型分布</h3>
         <div class="chart-content">
@@ -58,7 +62,7 @@
         </div>
       </div>
 
-      <!-- 薪资分布饼图 -->
+      <!-- Salary Distribution Pie Chart -->
       <div class="chart-card">
         <h3 class="chart-title">薪资范围分布</h3>
         <div class="chart-content">
@@ -66,7 +70,7 @@
         </div>
       </div>
 
-      <!-- 月度就业趋势折线图 -->
+      <!-- Monthly Employment Trend Line Chart -->
       <div class="chart-card full-width">
         <h3 class="chart-title">月度就业趋势</h3>
         <div class="chart-content">
@@ -78,7 +82,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 import { statisticsApi } from '@/api'
 
@@ -92,7 +96,7 @@ const positionChart = ref(null)
 const salaryChart = ref(null)
 const trendChart = ref(null)
 
-// 获取总体统计数据
+// Fetch overall summary metrics
 const fetchOverview = async () => {
   try {
     const res = await statisticsApi.getOverview()
@@ -112,7 +116,7 @@ const fetchOverview = async () => {
   }
 }
 
-// 获取就业率统计
+// Fetch employment rate chart data
 const fetchEmploymentRate = async () => {
   try {
     const res = await statisticsApi.getEmploymentRate()
@@ -160,7 +164,7 @@ const fetchEmploymentRate = async () => {
   }
 }
 
-// 获取学院就业率
+// Fetch college employment comparison data
 const fetchCollegeEmployment = async () => {
   try {
     const res = await statisticsApi.getCollegeEmployment()
@@ -222,7 +226,7 @@ const fetchCollegeEmployment = async () => {
   }
 }
 
-// 获取专业就业率
+// Fetch major employment comparison data
 const fetchMajorEmployment = async () => {
   try {
     const res = await statisticsApi.getMajorEmployment()
@@ -274,7 +278,7 @@ const fetchMajorEmployment = async () => {
   }
 }
 
-// 获取职位分布
+// Fetch job type distribution
 const fetchPositionDistribution = async () => {
   try {
     const res = await statisticsApi.getPositionDistribution()
@@ -314,7 +318,7 @@ const fetchPositionDistribution = async () => {
   }
 }
 
-// 获取薪资分布
+// Fetch salary range distribution
 const fetchSalaryDistribution = async () => {
   try {
     const res = await statisticsApi.getSalaryDistribution()
@@ -359,7 +363,7 @@ const fetchSalaryDistribution = async () => {
   }
 }
 
-// 获取月度趋势
+// Fetch monthly hiring trend
 const fetchMonthlyTrend = async () => {
   try {
     const res = await statisticsApi.getMonthlyTrend()
@@ -413,6 +417,15 @@ const fetchMonthlyTrend = async () => {
   }
 }
 
+const handleResize = () => {
+  employmentRateChart.value && echarts.getInstanceByDom(employmentRateChart.value)?.resize()
+  collegeChart.value && echarts.getInstanceByDom(collegeChart.value)?.resize()
+  majorChart.value && echarts.getInstanceByDom(majorChart.value)?.resize()
+  positionChart.value && echarts.getInstanceByDom(positionChart.value)?.resize()
+  salaryChart.value && echarts.getInstanceByDom(salaryChart.value)?.resize()
+  trendChart.value && echarts.getInstanceByDom(trendChart.value)?.resize()
+}
+
 onMounted(() => {
   fetchOverview()
   fetchEmploymentRate()
@@ -422,15 +435,12 @@ onMounted(() => {
   fetchSalaryDistribution()
   fetchMonthlyTrend()
 
-  // 窗口大小改变时重新渲染图表
-  window.addEventListener('resize', () => {
-    employmentRateChart.value && echarts.getInstanceByDom(employmentRateChart.value)?.resize()
-    collegeChart.value && echarts.getInstanceByDom(collegeChart.value)?.resize()
-    majorChart.value && echarts.getInstanceByDom(majorChart.value)?.resize()
-    positionChart.value && echarts.getInstanceByDom(positionChart.value)?.resize()
-    salaryChart.value && echarts.getInstanceByDom(salaryChart.value)?.resize()
-    trendChart.value && echarts.getInstanceByDom(trendChart.value)?.resize()
-  })
+  // Resize ECharts instances on window resize
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 
@@ -439,6 +449,26 @@ onMounted(() => {
   padding: 20px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
+}
+
+.top-nav-links {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 12px;
+}
+
+.back-home-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.back-home-link:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .page-header {
@@ -549,7 +579,7 @@ onMounted(() => {
   color: #666;
 }
 
-/* 动画效果 */
+/* Animation effects */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -581,7 +611,7 @@ onMounted(() => {
   }
 }
 
-/* 响应式设计 */
+/* Responsive design */
 @media (max-width: 768px) {
   .overview-cards {
     grid-template-columns: 1fr;

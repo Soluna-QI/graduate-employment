@@ -12,27 +12,27 @@ public class InterviewService {
     @Autowired
     private InterviewRepository interviewRepository;
 
-    // 创建面试记录
+    // Create an interview record
     public Interview createInterview(Interview interview) {
         return interviewRepository.save(interview);
     }
 
-    // 获取学生的面试记录
+    // Get interviews for a student
     public List<Interview> getInterviewsByStudentId(Integer studentId) {
         return interviewRepository.findByStudentId(studentId);
     }
 
-    // 获取企业的面试记录
+    // Get interviews for a company
     public List<Interview> getInterviewsByCompanyId(Integer companyId) {
         return interviewRepository.findByCompanyId(companyId);
     }
 
-    // 根据投递ID获取面试记录
+    // Get interviews by application ID
     public List<Interview> getInterviewsByApplicationId(Integer applicationId) {
         return interviewRepository.findByApplicationId(applicationId);
     }
 
-    // 更新面试状态
+    // Update interview status
     public Interview updateInterviewStatus(Integer id, Integer status) {
         Interview interview = interviewRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("面试记录不存在"));

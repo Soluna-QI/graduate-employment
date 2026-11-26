@@ -26,7 +26,7 @@ const hide = () => {
   visible.value = false
 }
 
-// 导出为全局方法
+// Export global helper method
 window.$loading = {
   show,
   hide

@@ -15,13 +15,11 @@ public class SpaWebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        // 根路径指向index.html
         registry.addViewController("/").setViewName("forward:/index.html");
     }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // 配置静态资源处理，支持SPA路由
         registry.addResourceHandler("/**")
                 .addResourceLocations("classpath:/static/")
                 .setCachePeriod(0)
@@ -29,14 +27,19 @@ public class SpaWebMvcConfig implements WebMvcConfigurer {
                 .addResolver(new PathResourceResolver() {
                     @Override
                     protected Resource getResource(String resourcePath, Resource location) throws IOException {
-                        Resource requestedResource = location.createRelative(resourcePath);
+                        // Do not intercept API routes, actuator/health, or H2 console with index.html
+                        if (resourcePath.startsWith("api/")
+                                || "api".equals(resourcePath)
+                                || resourcePath.startsWith("h2-console")
+                                || "health".equals(resourcePath)) {
+                            return null;
+                        }
 
-                        // 如果请求的资源存在且可读，则返回该资源
+                        Resource requestedResource = location.createRelative(resourcePath);
                         if (requestedResource.exists() && requestedResource.isReadable()) {
                             return requestedResource;
                         }
 
-                        // 否则，返回index.html（支持SPA路由）
                         return new ClassPathResource("/static/index.html");
                     }
                 });

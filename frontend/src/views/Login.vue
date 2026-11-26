@@ -1,6 +1,6 @@
 <template>
   <div class="login-container">
-    <!-- 背景粒子动画 -->
+    <!-- Animated Background Particles -->
     <div class="particles">
       <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
       <div class="particle" style="left: 20%; top: 60%; animation-delay: 1s;"></div>
@@ -127,28 +127,28 @@
         {{ error }}
       </p>
 
-      <!-- 测试账号提示 -->
+      <!-- Demo Account Hints -->
       <div class="test-accounts">
-        <p class="test-title">测试账号</p>
-        <div class="test-info" v-if="loginType === 'student'">
+        <p class="test-title">测试账号（点击快速填充）</p>
+        <div class="test-info" v-if="loginType === 'student'" @click="fillDemo('student')" style="cursor: pointer;">
           <span>学号: 2024001</span>
           <span>密码: 123456</span>
         </div>
-        <div class="test-info" v-else-if="loginType === 'teacher'">
+        <div class="test-info" v-else-if="loginType === 'teacher'" @click="fillDemo('teacher')" style="cursor: pointer;">
           <span>用户名: teacher1</span>
           <span>密码: teacher123</span>
         </div>
-        <div class="test-info" v-else-if="loginType === 'company'">
+        <div class="test-info" v-else-if="loginType === 'company'" @click="fillDemo('company')" style="cursor: pointer;">
           <span>用户名: alibaba</span>
           <span>密码: 123456</span>
         </div>
-        <div class="test-info" v-else-if="loginType === 'admin'">
+        <div class="test-info" v-else-if="loginType === 'admin'" @click="fillDemo('admin')" style="cursor: pointer;">
           <span>用户名: admin</span>
           <span>密码: admin123</span>
         </div>
       </div>
 
-      <!-- 装饰性元素 -->
+      <!-- Decorative Elements -->
       <div class="decoration top-left"></div>
       <div class="decoration top-right"></div>
       <div class="decoration bottom-left"></div>
@@ -181,6 +181,19 @@ const handleTabChange = (type) => {
   form.value.password = ''
 }
 
+const fillDemo = (type) => {
+  const presets = {
+    student: { student_id: '2024001', username: '', password: '123456' },
+    teacher: { student_id: '', username: 'teacher1', password: 'teacher123' },
+    company: { student_id: '', username: 'alibaba', password: '123456' },
+    admin: { student_id: '', username: 'admin', password: 'admin123' }
+  }
+  const preset = presets[type]
+  if (preset) {
+    form.value = { ...preset }
+  }
+}
+
 const handleFocus = (event) => {
   event.target.parentElement.classList.add('focused')
 }
@@ -195,54 +208,35 @@ const handleLogin = async () => {
 
   try {
     let response
-    if (loginType.value === 'student') {
-      response = await studentApi.login({
-        student_id: form.value.student_id,
-        password: form.value.password
-      })
-      if (response.success) {
-        localStorage.setItem('userInfo', JSON.stringify(response.data))
-        localStorage.setItem('userType', 'student')
-        router.push('/student/dashboard')
-      } else {
-        error.value = response.message || '登录失败'
+    const roleConfig = {
+      student: {
+        api: () => studentApi.login({ student_id: form.value.student_id, password: form.value.password }),
+        redirect: '/student/dashboard'
+      },
+      teacher: {
+        api: () => teacherApi.login({ username: form.value.username, password: form.value.password }),
+        redirect: '/teacher/dashboard'
+      },
+      company: {
+        api: () => companyApi.login({ username: form.value.username, password: form.value.password }),
+        redirect: '/company/dashboard'
+      },
+      admin: {
+        api: () => adminApi.login({ username: form.value.username, password: form.value.password }),
+        redirect: '/admin/dashboard'
       }
-    } else if (loginType.value === 'teacher') {
-      response = await teacherApi.login({
-        username: form.value.username,
-        password: form.value.password
-      })
-      if (response.success) {
-        localStorage.setItem('userInfo', JSON.stringify(response.data))
-        localStorage.setItem('userType', 'teacher')
-        router.push('/teacher/dashboard')
-      } else {
-        error.value = response.message || '登录失败'
+    }[loginType.value]
+
+    response = await roleConfig.api()
+    if (response.success) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data))
+      localStorage.setItem('userType', loginType.value)
+      if (response.token) {
+        localStorage.setItem('token', response.token)
       }
-    } else if (loginType.value === 'company') {
-      response = await companyApi.login({
-        username: form.value.username,
-        password: form.value.password
-      })
-      if (response.success) {
-        localStorage.setItem('userInfo', JSON.stringify(response.data))
-        localStorage.setItem('userType', 'company')
-        router.push('/company/dashboard')
-      } else {
-        error.value = response.message || '登录失败'
-      }
-    } else if (loginType.value === 'admin') {
-      response = await adminApi.login({
-        username: form.value.username,
-        password: form.value.password
-      })
-      if (response.success) {
-        localStorage.setItem('userInfo', JSON.stringify(response.data))
-        localStorage.setItem('userType', 'admin')
-        router.push('/admin/dashboard')
-      } else {
-        error.value = response.message || '登录失败'
-      }
+      router.push(roleConfig.redirect)
+    } else {
+      error.value = response.message || '登录失败'
     }
   } catch (err) {
     console.error('登录错误:', err)
@@ -557,7 +551,7 @@ h2 {
   animation-delay: 3s;
 }
 
-/* 动画 */
+/* Animations */
 @keyframes gradientFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -579,7 +573,7 @@ h2 {
   to { transform: rotate(360deg); }
 }
 
-/* 响应式 */
+/* Responsive layout */
 @media (max-width: 480px) {
   .login-box {
     width: 90%;

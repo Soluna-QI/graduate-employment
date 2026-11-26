@@ -2,9 +2,11 @@ package com.employment.controller;
 
 import com.employment.entity.Company;
 import com.employment.service.CompanyService;
+import com.employment.util.TokenUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +19,9 @@ public class CompanyController {
     @Autowired
     private CompanyService companyService;
 
-    // 企业注册
+    @Autowired
+    private TokenUtil tokenUtil;
+
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Company company) {
         try {
@@ -35,7 +39,6 @@ public class CompanyController {
         }
     }
 
-    // 企业登录
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
         try {
@@ -46,6 +49,7 @@ public class CompanyController {
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
             response.put("message", "登录成功");
+            response.put("token", tokenUtil.generateToken("company", company.getId(), company.getUsername()));
             response.put("data", company);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -56,7 +60,6 @@ public class CompanyController {
         }
     }
 
-    // 获取企业信息
     @GetMapping("/profile/{id}")
     public ResponseEntity<?> getProfile(@PathVariable Integer id) {
         try {
@@ -73,7 +76,6 @@ public class CompanyController {
         }
     }
 
-    // 更新企业信息
     @PutMapping("/profile/{id}")
     public ResponseEntity<?> updateProfile(@PathVariable Integer id, @RequestBody Company company) {
         try {
@@ -91,13 +93,32 @@ public class CompanyController {
         }
     }
 
-    // 获取所有企业
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody Map<String, Object> request) {
+        try {
+            Integer status = request.get("status") instanceof Number n ? n.intValue() : null;
+            Company updated = companyService.updateStatus(id, status);
+            return ResponseEntity.ok(Map.of("success", true, "message", "状态更新成功", "data", updated));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", e.getMessage()));
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@PathVariable Integer id) {
+        try {
+            companyService.deleteCompany(id);
+            return ResponseEntity.ok(Map.of("success", true, "message", "删除成功"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", e.getMessage()));
+        }
+    }
+
     @GetMapping
     public ResponseEntity<List<Company>> getAllCompanies() {
         return ResponseEntity.ok(companyService.getAllCompanies());
     }
 
-    // 获取待审核企业
     @GetMapping("/pending-audit")
     public ResponseEntity<?> getPendingAudit() {
         try {
@@ -108,12 +129,12 @@ public class CompanyController {
         }
     }
 
-    // 审核企业
     @PutMapping("/audit/{id}")
     public ResponseEntity<?> auditCompany(@PathVariable Integer id, @RequestBody Map<String, Object> request) {
         try {
-            Integer auditStatus = (Integer) request.get("audit_status");
-            String auditRemark = (String) request.get("audit_remark");
+            Object rawStatus = request.get("audit_status");
+            Integer auditStatus = rawStatus instanceof Number n ? n.intValue() : Integer.valueOf(String.valueOf(rawStatus));
+            String auditRemark = request.get("audit_remark") != null ? String.valueOf(request.get("audit_remark")) : "";
             Company company = companyService.auditCompany(id, auditStatus, auditRemark);
             return ResponseEntity.ok(Map.of("success", true, "message", "审核成功", "data", company));
         } catch (Exception e) {

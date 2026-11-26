@@ -74,8 +74,18 @@ public class GuidanceController {
     public ResponseEntity<Map<String, Object>> update(@PathVariable Integer id, @RequestBody Guidance guidance) {
         Map<String, Object> response = new HashMap<>();
         try {
-            guidance.setId(id);
-            Guidance updated = guidanceRepository.save(guidance);
+            Guidance existing = guidanceRepository.findById(id).orElse(null);
+            if (existing == null) {
+                response.put("success", false);
+                response.put("message", "指导文章不存在");
+                return ResponseEntity.status(404).body(response);
+            }
+            if (guidance.getTitle() != null) existing.setTitle(guidance.getTitle());
+            if (guidance.getCategory() != null) existing.setCategory(guidance.getCategory());
+            if (guidance.getContent() != null) existing.setContent(guidance.getContent());
+            if (guidance.getCoverImage() != null) existing.setCoverImage(guidance.getCoverImage());
+            if (guidance.getStatus() != null) existing.setStatus(guidance.getStatus());
+            Guidance updated = guidanceRepository.save(existing);
             response.put("success", true);
             response.put("message", "更新成功");
             response.put("data", updated);

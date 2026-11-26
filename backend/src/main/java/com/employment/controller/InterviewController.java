@@ -17,7 +17,7 @@ public class InterviewController {
     @Autowired
     private InterviewService interviewService;
 
-    // 创建面试记录
+    // Create an interview record
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Interview interview) {
         try {
@@ -35,25 +35,25 @@ public class InterviewController {
         }
     }
 
-    // 获取学生的面试记录
+    // List interviews for a student
     @GetMapping("/student/{studentId}")
     public ResponseEntity<List<Interview>> getByStudentId(@PathVariable Integer studentId) {
         return ResponseEntity.ok(interviewService.getInterviewsByStudentId(studentId));
     }
 
-    // 获取企业的面试记录
+    // List interviews for a company
     @GetMapping("/company/{companyId}")
     public ResponseEntity<List<Interview>> getByCompanyId(@PathVariable Integer companyId) {
         return ResponseEntity.ok(interviewService.getInterviewsByCompanyId(companyId));
     }
 
-    // 根据投递ID获取面试记录
+    // List interviews by application ID
     @GetMapping("/application/{applicationId}")
     public ResponseEntity<List<Interview>> getByApplicationId(@PathVariable Integer applicationId) {
         return ResponseEntity.ok(interviewService.getInterviewsByApplicationId(applicationId));
     }
 
-    // 更新面试状态
+    // Update interview status
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody Map<String, Integer> request) {
         try {

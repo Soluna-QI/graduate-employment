@@ -1,6 +1,6 @@
 <template>
   <div class="messages-page">
-    <!-- 顶部导航 -->
+    <!-- Top Navigation -->
     <header class="header">
       <div class="container">
         <div class="logo">毕业生就业管理系统</div>
@@ -23,9 +23,9 @@
       </div>
     </header>
 
-    <!-- 主要内容 -->
+    <!-- Main Content -->
     <main class="main-content">
-      <!-- 新建留言 -->
+      <!-- Submit New Message -->
       <section class="hero-section">
         <div class="container">
           <h1 class="animate-slide-down">留言咨询中心</h1>
@@ -66,7 +66,7 @@
         </div>
       </section>
 
-      <!-- 我的留言（仅登录用户可见） -->
+      <!-- My Messages (Authenticated Users Only) -->
       <section v-if="userInfo" class="section">
         <div class="container">
           <div class="section-header">
@@ -102,7 +102,7 @@
                 </span>
               </div>
               
-              <!-- 回复内容 -->
+              <!-- Reply Content -->
               <div v-if="msg.reply" class="message-reply">
                 <div class="reply-header">
                   <span class="reply-label">管理员回复：</span>
@@ -115,7 +115,7 @@
         </div>
       </section>
 
-      <!-- 公共留言展示 -->
+      <!-- Public Messages Feed -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -160,7 +160,7 @@
                 </span>
               </div>
               
-              <!-- 回复内容 -->
+              <!-- Reply Content -->
               <div v-if="msg.reply" class="message-reply">
                 <div class="reply-header">
                   <span class="reply-label">管理员回复：</span>
@@ -174,7 +174,7 @@
       </section>
     </main>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <p>&copy; 2024 毕业生就业管理系统. All rights reserved.</p>
@@ -270,14 +270,14 @@ const submitMessage = async () => {
     const res = await messageApi.create(messageData)
     console.log('提交留言成功:', res)
     
-    // 清空表单
+    // Reset form fields
     newMessage.value = {
       title: '',
       type: '',
       content: ''
     }
     
-    // 重新加载留言列表
+    // Reload message lists
     loadMyMessages()
     loadPublicMessages()
     
@@ -293,6 +293,7 @@ const submitMessage = async () => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/login')
 }
 

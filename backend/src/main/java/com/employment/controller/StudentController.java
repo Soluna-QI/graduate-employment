@@ -2,9 +2,11 @@ package com.employment.controller;
 
 import com.employment.entity.Student;
 import com.employment.service.StudentService;
+import com.employment.util.TokenUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +19,9 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-    // 学生注册
+    @Autowired
+    private TokenUtil tokenUtil;
+
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Student student) {
         try {
@@ -35,7 +39,6 @@ public class StudentController {
         }
     }
 
-    // 学生登录
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
         try {
@@ -46,6 +49,7 @@ public class StudentController {
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
             response.put("message", "登录成功");
+            response.put("token", tokenUtil.generateToken("student", student.getId(), student.getStudentId()));
             response.put("data", student);
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
@@ -56,7 +60,6 @@ public class StudentController {
         }
     }
 
-    // 获取学生信息
     @GetMapping("/profile/{id}")
     public ResponseEntity<?> getProfile(@PathVariable Integer id) {
         try {
@@ -73,7 +76,6 @@ public class StudentController {
         }
     }
 
-    // 更新学生信息
     @PutMapping("/profile/{id}")
     public ResponseEntity<?> updateProfile(@PathVariable Integer id, @RequestBody Student student) {
         try {
@@ -91,13 +93,32 @@ public class StudentController {
         }
     }
 
-    // 获取所有学生
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody Map<String, Object> request) {
+        try {
+            Integer status = request.get("status") instanceof Number n ? n.intValue() : null;
+            Student updated = studentService.updateStatus(id, status);
+            return ResponseEntity.ok(Map.of("success", true, "message", "状态更新成功", "data", updated));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", e.getMessage()));
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@PathVariable Integer id) {
+        try {
+            studentService.deleteStudent(id);
+            return ResponseEntity.ok(Map.of("success", true, "message", "删除成功"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", e.getMessage()));
+        }
+    }
+
     @GetMapping
     public ResponseEntity<List<Student>> getAllStudents() {
         return ResponseEntity.ok(studentService.getAllStudents());
     }
 
-    // 企业搜索学生简历
     @GetMapping("/search")
     public ResponseEntity<?> searchStudents(
             @RequestParam(required = false) String name,

@@ -12,5 +12,5 @@ import Loading from './components/Loading.vue'
 </script>
 
 <style>
-/* App.vue不再定义全局样式，所有全局样式在style.css中 */
+/* App.vue no longer defines global styles; all global styles live in style.css */
 </style>

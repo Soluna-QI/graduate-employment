@@ -1,4 +1,4 @@
-/* 现代化全局样式 */
+/* Modern global styles */
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +6,7 @@
 }
 
 :root {
-  /* 现代化配色方案 */
+  /* Modern color palette */
   --primary-color: #6366f1;
   --primary-dark: #4f46e5;
   --primary-light: #818cf8;
@@ -16,7 +16,7 @@
   --danger-color: #ef4444;
   --info-color: #3b82f6;
   
-  /* 中性色 */
+  /* Neutral colors */
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
   --gray-200: #e5e7eb;
@@ -28,12 +28,12 @@
   --gray-800: #1f2937;
   --gray-900: #111827;
   
-  /* 背景色 */
+  /* Background colors */
   --bg-primary: #ffffff;
   --bg-secondary: #f9fafb;
   --bg-tertiary: #f3f4f6;
   
-  /* 阴影 */
+  /* Elevation shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -41,7 +41,7 @@
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   
-  /* 圆角 */
+  /* Border radii */
   --radius-sm: 0.25rem;
   --radius: 0.5rem;
   --radius-md: 0.75rem;
@@ -49,7 +49,7 @@
   --radius-xl: 1.5rem;
   --radius-full: 9999px;
   
-  /* 过渡 */
+  /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -69,7 +69,7 @@ html, body {
   min-height: 100vh;
 }
 
-/* 动画定义 */
+/* Keyframe animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -200,7 +200,7 @@ html, body {
   }
 }
 
-/* 动画类 */
+/* Animation utility classes */
 .animate-fade-in {
   animation: fadeIn var(--transition-slow);
 }
@@ -245,7 +245,7 @@ html, body {
   animation: glow 2s infinite;
 }
 
-/* 过渡类 */
+/* Transition utility classes */
 .transition-fast {
   transition: all var(--transition-fast);
 }
@@ -258,7 +258,7 @@ html, body {
   transition: all var(--transition-slow);
 }
 
-/* 悬停效果 */
+/* Hover effects */
 .hover-lift {
   transition: transform var(--transition), box-shadow var(--transition);
 }
@@ -276,7 +276,7 @@ html, body {
   transform: scale(1.05);
 }
 
-/* 按钮样式 */
+/* Button styles */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -364,7 +364,7 @@ html, body {
   color: var(--gray-800);
 }
 
-/* 卡片样式 */
+/* Card styles */
 .card {
   background: var(--bg-primary);
   border-radius: var(--radius-lg);
@@ -388,7 +388,7 @@ html, body {
   color: white;
 }
 
-/* 表单样式 */
+/* Form styles */
 .form-group {
   margin-bottom: 1.25rem;
 }
@@ -426,7 +426,7 @@ html, body {
   color: var(--gray-400);
 }
 
-/* 标签样式 */
+/* Badge and tag styles */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -461,7 +461,7 @@ html, body {
   color: var(--info-color);
 }
 
-/* 加载动画 */
+/* Loading spinner styles */
 .loading-spinner {
   width: 2rem;
   height: 2rem;
@@ -492,7 +492,7 @@ html, body {
   animation-delay: 0.4s;
 }
 
-/* Toast 通知 */
+/* Toast notification styles */
 .toast-container {
   position: fixed;
   top: 1rem;
@@ -542,7 +542,7 @@ html, body {
   border-left: 4px solid var(--info-color);
 }
 
-/* 模态框 */
+/* Modal dialog styles */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -588,7 +588,7 @@ html, body {
   border-top: 1px solid var(--gray-200);
 }
 
-/* 工具类 */
+/* Utility helpers */
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .text-right { text-align: right; }

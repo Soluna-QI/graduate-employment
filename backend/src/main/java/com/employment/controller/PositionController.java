@@ -18,7 +18,7 @@ public class PositionController {
     @Autowired
     private PositionService positionService;
 
-    // 创建职位
+    // Create a position
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Position position) {
         try {
@@ -36,7 +36,7 @@ public class PositionController {
         }
     }
 
-    // 获取所有职位（包含公司名称）
+    // List all positions with company names
     @GetMapping
     public ResponseEntity<?> getAll(
             @RequestParam(required = false) String keyword,
@@ -60,7 +60,7 @@ public class PositionController {
         }
     }
 
-    // 获取职位详情（包含公司名称）
+    // Get position details with company name
     @GetMapping("/{id}")
     public ResponseEntity<?> getById(@PathVariable Integer id) {
         try {
@@ -81,7 +81,7 @@ public class PositionController {
         }
     }
 
-    // 获取企业的职位
+    // List positions posted by a company
     @GetMapping("/company/{companyId}")
     public ResponseEntity<?> getByCompanyId(@PathVariable Integer companyId) {
         try {
@@ -98,7 +98,7 @@ public class PositionController {
         }
     }
 
-    // 更新职位
+    // Update a position
     @PutMapping("/{id}")
     public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody Position position) {
         try {
@@ -116,7 +116,7 @@ public class PositionController {
         }
     }
 
-    // 删除职位
+    // Delete a position
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable Integer id) {
         try {

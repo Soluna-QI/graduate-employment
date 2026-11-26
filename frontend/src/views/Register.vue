@@ -1,6 +1,6 @@
 <template>
   <div class="register-container">
-    <!-- 背景粒子动画 -->
+    <!-- Animated Background Particles -->
     <div class="particles">
       <div class="particle" style="left: 5%; top: 15%; animation-delay: 0s;"></div>
       <div class="particle" style="left: 15%; top: 55%; animation-delay: 1s;"></div>
@@ -41,7 +41,7 @@
       </div>
 
       <form @submit.prevent="handleRegister" class="register-form">
-        <!-- 学生注册表单 -->
+        <!-- Student Registration Form -->
         <div v-if="registerType === 'student'" class="form-grid">
           <div v-for="(field, index) in studentFields" :key="field.key" 
                class="form-group animate-slide-up" 
@@ -71,7 +71,7 @@
           </div>
         </div>
 
-        <!-- 企业注册表单 -->
+        <!-- Company Registration Form -->
         <div v-else class="form-grid">
           <div v-for="(field, index) in companyFields" :key="field.key"
                class="form-group animate-slide-up"
@@ -129,7 +129,7 @@
         {{ success }}
       </p>
 
-      <!-- 装饰性元素 -->
+      <!-- Decorative Elements -->
       <div class="decoration top-left"></div>
       <div class="decoration top-right"></div>
       <div class="decoration bottom-left"></div>
@@ -201,7 +201,7 @@ const handleTabChange = (type) => {
   registerType.value = type
   error.value = ''
   success.value = ''
-  // 重置表单
+  // Reset form fields
   if (type === 'student') {
     Object.keys(studentForm.value).forEach(key => studentForm.value[key] = '')
   } else {
@@ -524,7 +524,7 @@ h2 {
   animation-delay: 3s;
 }
 
-/* 滚动条样式 */
+/* Scrollbar styles */
 .register-box::-webkit-scrollbar {
   width: 8px;
 }
@@ -543,7 +543,7 @@ h2 {
   background: linear-gradient(135deg, #764ba2, #f093fb);
 }
 
-/* 响应式 */
+/* Responsive layout */
 @media (max-width: 500px) {
   .register-box {
     padding: 35px 25px;

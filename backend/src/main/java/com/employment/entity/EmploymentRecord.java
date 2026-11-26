@@ -41,7 +41,7 @@ public class EmploymentRecord {
 
     @Column(columnDefinition = "TINYINT DEFAULT 1")
     @JsonProperty("employment_status")
-    private Integer employmentStatus = 1; // 1:已签约 2:已入职 3:已离职
+    private Integer employmentStatus = 1; // 1: signed, 2: onboarded, 3: resigned
 
     @Column(name = "sign_date")
     @JsonProperty("sign_date")

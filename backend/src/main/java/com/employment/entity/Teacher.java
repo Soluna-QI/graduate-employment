@@ -18,6 +18,7 @@ public class Teacher {
     private String username;
 
     @Column(nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @Column(length = 100)
@@ -50,7 +51,7 @@ public class Teacher {
 
     @Column(name = "class_ids", length = 500)
     @JsonProperty("class_ids")
-    private String classIds; // 绑定的班级ID列表，逗号分隔
+    private String classIds; // Comma-separated IDs of assigned classes
 
     @Column(columnDefinition = "TINYINT DEFAULT 1")
     private Integer status = 1;

@@ -28,7 +28,7 @@ public class SystemLogController {
             @RequestParam(defaultValue = "20") int size) {
         Map<String, Object> response = new HashMap<>();
         try {
-            Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+            Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createTime"));
             Page<SystemLog> logs = systemLogRepository.findAll(pageable);
             response.put("success", true);
             response.put("message", "获取日志列表成功");
@@ -70,8 +70,13 @@ public class SystemLogController {
         Map<String, Object> response = new HashMap<>();
         try {
             List<SystemLog> logs = systemLogRepository.findAll().stream()
-                    .filter(log -> log.getUsername().equals(username))
-                    .sorted((a, b) -> b.getCreateTime().compareTo(a.getCreateTime()))
+                    .filter(log -> username.equals(log.getUsername()))
+                    .sorted((a, b) -> {
+                        if (a.getCreateTime() == null && b.getCreateTime() == null) return 0;
+                        if (a.getCreateTime() == null) return 1;
+                        if (b.getCreateTime() == null) return -1;
+                        return b.getCreateTime().compareTo(a.getCreateTime());
+                    })
                     .limit(100)
                     .toList();
             response.put("success", true);
@@ -107,6 +112,7 @@ public class SystemLogController {
         try {
             List<SystemLog> allLogs = systemLogRepository.findAll();
             allLogs.removeIf(log -> {
+                if (log.getCreateTime() == null) return true;
                 long daysOld = java.time.temporal.ChronoUnit.DAYS.between(log.getCreateTime(), java.time.LocalDateTime.now());
                 return daysOld < days;
             });

@@ -1,0 +1,27 @@
+# OS & Editor files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Java / Maven
+backend/target/
+backend/data/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# Environment secrets
+.env
+*.local.yml
+backend/src/main/resources/application-local.yml

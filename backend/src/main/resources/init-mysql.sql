@@ -1,10 +1,10 @@
 -- =====================================================
--- 毕业生就业管理系统 - MySQL数据库初始化脚本
--- 版本: 1.0.0
--- 创建时间: 2025-03-21
+-- Graduate Employment Management System - MySQL Initialization Script
+-- Version: 1.0.0
+-- Created: 2025-03-21
 -- =====================================================
 
--- 创建数据库
+-- Create database
 CREATE DATABASE IF NOT EXISTS employment_system
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -12,11 +12,11 @@ COLLATE utf8mb4_unicode_ci;
 USE employment_system;
 
 -- =====================================================
--- 表结构创建
+-- Create tables
 -- =====================================================
 
 -- -----------------------------------------------------
--- 1. 学院表
+-- 1. Colleges table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS colleges;
 CREATE TABLE colleges (
@@ -32,7 +32,7 @@ CREATE TABLE colleges (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='学院表';
 
 -- -----------------------------------------------------
--- 2. 专业表
+-- 2. Majors table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS majors;
 CREATE TABLE majors (
@@ -50,7 +50,7 @@ CREATE TABLE majors (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='专业表';
 
 -- -----------------------------------------------------
--- 3. 班级表
+-- 3. Classes table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS clazzes;
 CREATE TABLE clazzes (
@@ -70,7 +70,7 @@ CREATE TABLE clazzes (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='班级表';
 
 -- -----------------------------------------------------
--- 4. 管理员表
+-- 4. Admins table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS admins;
 CREATE TABLE admins (
@@ -88,7 +88,7 @@ CREATE TABLE admins (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员表';
 
 -- -----------------------------------------------------
--- 5. 教师表
+-- 5. Teachers table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS teachers;
 CREATE TABLE teachers (
@@ -109,7 +109,7 @@ CREATE TABLE teachers (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='教师表';
 
 -- -----------------------------------------------------
--- 6. 学生表
+-- 6. Students table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS students;
 CREATE TABLE students (
@@ -140,7 +140,7 @@ CREATE TABLE students (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='学生表';
 
 -- -----------------------------------------------------
--- 7. 企业表
+-- 7. Companies table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS companies;
 CREATE TABLE companies (
@@ -165,7 +165,7 @@ CREATE TABLE companies (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='企业表';
 
 -- -----------------------------------------------------
--- 8. 职位表
+-- 8. Positions table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS positions;
 CREATE TABLE positions (
@@ -190,7 +190,7 @@ CREATE TABLE positions (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='职位表';
 
 -- -----------------------------------------------------
--- 9. 投递记录表
+-- 9. Applications table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS applications;
 CREATE TABLE applications (
@@ -212,7 +212,7 @@ CREATE TABLE applications (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='投递记录表';
 
 -- -----------------------------------------------------
--- 10. 面试记录表
+-- 10. Interviews table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS interviews;
 CREATE TABLE interviews (
@@ -240,7 +240,7 @@ CREATE TABLE interviews (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='面试记录表';
 
 -- -----------------------------------------------------
--- 11. 面试反馈表
+-- 11. Interview feedback table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS interview_feedbacks;
 CREATE TABLE interview_feedbacks (
@@ -265,7 +265,7 @@ CREATE TABLE interview_feedbacks (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='面试反馈表';
 
 -- -----------------------------------------------------
--- 12. 就业记录表
+-- 12. Employment records table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS employment_records;
 CREATE TABLE employment_records (
@@ -294,7 +294,7 @@ CREATE TABLE employment_records (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='就业记录表';
 
 -- -----------------------------------------------------
--- 13. 学生指导表
+-- 13. Student guidance table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS student_guidances;
 CREATE TABLE student_guidances (
@@ -313,7 +313,7 @@ CREATE TABLE student_guidances (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='学生指导表';
 
 -- -----------------------------------------------------
--- 14. 指导信息表
+-- 14. Guidance articles table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS guidances;
 CREATE TABLE guidances (
@@ -334,7 +334,7 @@ CREATE TABLE guidances (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='指导信息表';
 
 -- -----------------------------------------------------
--- 15. 公告表
+-- 15. Announcements table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS announcements;
 CREATE TABLE announcements (
@@ -357,7 +357,7 @@ CREATE TABLE announcements (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='公告表';
 
 -- -----------------------------------------------------
--- 16. 就业信息表
+-- 16. Employment info table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS employment_infos;
 CREATE TABLE employment_infos (
@@ -381,7 +381,7 @@ CREATE TABLE employment_infos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='就业信息表';
 
 -- -----------------------------------------------------
--- 17. 招聘会表
+-- 17. Job fairs table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS job_fairs;
 CREATE TABLE job_fairs (
@@ -400,7 +400,7 @@ CREATE TABLE job_fairs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='招聘会表';
 
 -- -----------------------------------------------------
--- 18. 帖子表
+-- 18. Community posts table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS posts;
 CREATE TABLE posts (
@@ -422,7 +422,7 @@ CREATE TABLE posts (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='帖子表';
 
 -- -----------------------------------------------------
--- 19. 留言表
+-- 19. Messages table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS messages;
 CREATE TABLE messages (
@@ -442,7 +442,7 @@ CREATE TABLE messages (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='留言表';
 
 -- -----------------------------------------------------
--- 20. 系统日志表
+-- 20. System logs table
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS system_logs;
 CREATE TABLE system_logs (
@@ -462,11 +462,11 @@ CREATE TABLE system_logs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统日志表';
 
 -- =====================================================
--- 初始化测试数据
+-- Insert initial seed data
 -- =====================================================
 
 -- -----------------------------------------------------
--- 1. 插入学院数据
+-- 1. Seed college records
 -- -----------------------------------------------------
 INSERT INTO colleges (name, code, description, status) VALUES
 ('信息科学与工程学院', 'INFO', '计算机科学与技术、软件工程、人工智能等相关专业', 1),
@@ -476,7 +476,7 @@ INSERT INTO colleges (name, code, description, status) VALUES
 ('外国语学院', 'FL', '英语、日语等相关专业', 1);
 
 -- -----------------------------------------------------
--- 2. 插入专业数据
+-- 2. Seed major records
 -- -----------------------------------------------------
 INSERT INTO majors (name, code, college_id, description, status) VALUES
 ('计算机科学与技术', 'CS', 1, '计算机科学与技术专业', 1),
@@ -493,7 +493,7 @@ INSERT INTO majors (name, code, college_id, description, status) VALUES
 ('英语', 'EN', 5, '英语专业', 1);
 
 -- -----------------------------------------------------
--- 3. 插入班级数据
+-- 3. Seed class records
 -- -----------------------------------------------------
 INSERT INTO clazzes (name, major_id, college_id, grade, student_count, status) VALUES
 ('计科2401班', 1, 1, '2024级', 35, 1),
@@ -505,13 +505,13 @@ INSERT INTO clazzes (name, major_id, college_id, grade, student_count, status) V
 ('机械2401班', 9, 3, '2024级', 28, 1);
 
 -- -----------------------------------------------------
--- 4. 插入管理员数据 (密码使用BCrypt加密)
+-- 4. Seed admin records (BCrypt encrypted password)
 -- -----------------------------------------------------
 INSERT INTO admins (username, password, name, email, phone, status) VALUES
 ('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '系统管理员', 'admin@school.edu.cn', '010-12345678', 1);
 
 -- -----------------------------------------------------
--- 5. 插入教师数据
+-- 5. Seed teacher records
 -- -----------------------------------------------------
 INSERT INTO teachers (username, password, name, email, phone, college, title, status) VALUES
 ('teacher001', 'teacher123', '王明教授', 'wangming@school.edu.cn', '010-12345679', '信息科学与工程学院', '教授', 1),
@@ -521,7 +521,7 @@ INSERT INTO teachers (username, password, name, email, phone, college, title, st
 ('teacher005', 'teacher123', '陈静副教授', 'chenjing@school.edu.cn', '010-12345683', '人文学院', '副教授', 1);
 
 -- -----------------------------------------------------
--- 6. 插入学生测试数据
+-- 6. Seed student records
 -- -----------------------------------------------------
 INSERT INTO students (student_id, name, password, gender, phone, email, major, major_id, grade, `class`, class_id, college, college_id, status) VALUES
 ('2024001001', '张三', '123456', '男', '13800138001', 'zhangsan@stu.school.edu.cn', '计算机科学与技术', 1, '2024级', '计科2401班', 1, '信息科学与工程学院', 1, 1),
@@ -538,7 +538,7 @@ INSERT INTO students (student_id, name, password, gender, phone, email, major, m
 ('2024001012', '张小龙', '123456', '男', '13800138012', 'zhangxiaolong@stu.school.edu.cn', '网络工程', 5, '2024级', '计科2402班', 2, '信息科学与工程学院', 1, 4);
 
 -- -----------------------------------------------------
--- 7. 插入企业测试数据
+-- 7. Seed company records
 -- -----------------------------------------------------
 INSERT INTO companies (company_name, username, password, contact_person, phone, email, address, description, audit_status, status) VALUES
 ('阿里巴巴集团', 'alibaba', '123456', '张经理', '0571-88888888', 'hr@alibaba.com', '浙江省杭州市余杭区文一西路969号', '阿里巴巴集团控股有限公司是全球领先的电子商务企业，业务覆盖电商、云计算、数字媒体、物流等领域。', 1, 1),
@@ -553,47 +553,47 @@ INSERT INTO companies (company_name, username, password, contact_person, phone, 
 ('滴滴出行', 'didi', '123456', '陈经理', '010-83048888', 'hr@didi.com', '北京市海淀区东北旺西路8号中关村软件园', '滴滴是全球领先的移动出行平台，提供出租车、快车、专车、顺风车等服务。', 1, 1);
 
 -- -----------------------------------------------------
--- 8. 插入职位测试数据
+-- 8. Seed position records
 -- -----------------------------------------------------
 INSERT INTO positions (company_id, position_name, job_type, salary_min, salary_max, location, requirements, description, recruit_num, status) VALUES
--- 阿里巴巴职位
+-- Alibaba positions
 (1, '前端开发工程师', '全职', 18000.00, 30000.00, '杭州', '本科及以上学历，熟悉Vue/React框架，有2年以上前端开发经验，熟悉小程序开发优先', '负责公司核心业务的前端开发工作，参与产品需求分析和技术方案设计，持续优化用户体验。', 5, 1),
 (1, 'Java后端开发工程师', '全职', 20000.00, 35000.00, '杭州', '本科及以上学历，熟悉Java、Spring Boot框架，有分布式系统开发经验', '负责公司后端服务开发工作，参与系统架构设计和性能优化，保障系统稳定运行。', 3, 1),
 (1, '产品经理', '全职', 22000.00, 40000.00, '杭州', '本科及以上学历，3年以上产品经验，有电商或金融产品经验优先', '负责产品规划和设计，推动产品迭代和用户体验优化，协调各方资源完成产品目标。', 2, 1),
 (1, '算法工程师', '全职', 30000.00, 50000.00, '杭州', '硕士及以上学历，熟悉机器学习、深度学习算法，有推荐系统经验优先', '负责推荐算法研发和优化，提升用户使用体验和业务指标。', 3, 1),
--- 腾讯职位
+-- Tencent positions
 (2, '游戏客户端开发工程师', '全职', 22000.00, 45000.00, '深圳', '本科及以上学历，熟悉C++、Unreal/Unity引擎，有游戏开发经验', '负责游戏客户端开发和性能优化，参与游戏核心系统设计和实现。', 5, 1),
 (2, 'iOS开发工程师', '全职', 20000.00, 35000.00, '深圳', '本科及以上学历，熟悉Swift/Objective-C，有iOS开发经验，熟悉音视频优先', '负责iOS客户端开发，优化应用性能和用户体验。', 3, 1),
 (2, '深度学习算法工程师', '全职', 28000.00, 50000.00, '深圳', '硕士及以上学历，熟悉深度学习、计算机视觉或NLP', '负责AI算法研发，参与核心AI产品开发。', 2, 1),
--- 字节跳动职位
+-- ByteDance positions
 (3, 'Android开发工程师', '全职', 18000.00, 32000.00, '北京', '本科及以上学历，熟悉Java/Kotlin，有Android开发经验', '负责Android客户端开发，参与应用性能优化和功能迭代。', 4, 1),
 (3, '数据分析师', '全职', 16000.00, 28000.00, '北京', '本科及以上学历，熟悉SQL、Python，有数据分析经验', '负责业务数据分析，为产品决策提供数据支持。', 3, 1),
 (3, '内容运营', '全职', 12000.00, 20000.00, '北京', '本科及以上学历，熟悉内容平台运营，有短视频运营经验优先', '负责内容策划和运营，提升用户活跃度和内容质量。', 5, 1),
--- 华为职位
+-- Huawei positions
 (4, '嵌入式软件工程师', '全职', 18000.00, 35000.00, '深圳', '本科及以上学历，熟悉C语言，有嵌入式开发经验，了解通信协议', '负责嵌入式软件开发和测试，参与硬件驱动开发。', 6, 1),
 (4, '5G通信工程师', '全职', 20000.00, 38000.00, '深圳', '本科及以上学历，通信工程专业，有5G相关经验优先', '负责5G通信技术研究和产品开发。', 4, 1),
 (4, '硬件工程师', '全职', 18000.00, 32000.00, '深圳', '本科及以上学历，电子相关专业，熟悉电路设计', '负责硬件产品设计和测试，参与新产品开发。', 3, 1),
--- 百度职位
+-- Baidu positions
 (5, 'AI算法工程师', '全职', 28000.00, 55000.00, '北京', '硕士及以上学历，熟悉深度学习、NLP，有AI项目经验', '负责人工智能算法研发，参与核心AI产品开发。', 3, 1),
 (5, '大数据开发工程师', '全职', 20000.00, 35000.00, '北京', '本科及以上学历，熟悉Hadoop/Spark，有大数据平台经验', '负责大数据平台建设和维护，支持业务数据需求。', 4, 1),
--- 美团职位
+-- Meituan positions
 (6, '后端开发工程师', '全职', 18000.00, 30000.00, '北京', '本科及以上学历，熟悉Java/Go，有微服务开发经验', '负责核心业务后端开发，参与系统架构设计。', 4, 1),
 (6, '前端开发工程师', '全职', 16000.00, 28000.00, '北京', '本科及以上学历，熟悉Vue/React，有移动端开发经验', '负责前端开发和性能优化，提升用户体验。', 3, 1),
--- 京东职位
+-- JD.com positions
 (7, '物流算法工程师', '全职', 22000.00, 40000.00, '北京', '硕士及以上学历，熟悉运筹优化、机器学习', '负责物流路径优化、仓储调度算法研发。', 2, 1),
 (7, '供应链管理管培生', '全职', 12000.00, 18000.00, '北京', '本科及以上学历，物流、管理相关专业，有实习经验优先', '参与供应链全流程管理，学习业务知识。', 5, 1),
--- 小米职位
+-- Xiaomi positions
 (8, 'IoT开发工程师', '全职', 20000.00, 35000.00, '北京', '本科及以上学历，熟悉嵌入式开发、物联网协议', '负责IoT设备开发和协议对接。', 4, 1),
 (8, 'UI设计师', '全职', 14000.00, 25000.00, '北京', '本科及以上学历，熟悉Figma/Sketch，有移动端设计经验', '负责产品UI设计，参与用户体验优化。', 2, 1),
--- 网易职位
+-- NetEase positions
 (9, '游戏服务端开发工程师', '全职', 20000.00, 40000.00, '杭州', '本科及以上学历，熟悉C++/Go，有游戏服务端经验', '负责游戏服务端开发，保障服务器稳定运行。', 4, 1),
 (9, '音乐产品运营', '全职', 10000.00, 18000.00, '杭州', '本科及以上学历，热爱音乐，有内容运营经验', '负责音乐内容运营和用户活动策划。', 3, 1),
--- 滴滴职位
+-- Didi positions
 (10, '算法工程师（自动驾驶）', '全职', 35000.00, 60000.00, '北京', '博士学历优先，熟悉深度学习、计算机视觉、SLAM', '负责自动驾驶算法研发。', 2, 1),
 (10, 'Java开发工程师', '全职', 18000.00, 32000.00, '北京', '本科及以上学历，熟悉Java、Spring Cloud', '负责核心业务系统开发。', 4, 1);
 
 -- -----------------------------------------------------
--- 9. 插入投递测试数据
+-- 9. Seed application records
 -- -----------------------------------------------------
 INSERT INTO applications (student_id, position_id, company_id, status, resume) VALUES
 (1, 1, 1, 1, '张三的个人简历\n\n基本信息：\n姓名：张三\n性别：男\n学历：本科\n专业：计算机科学与技术\n\n技能：\n- 熟悉Vue、React前端框架\n- 熟悉JavaScript、TypeScript\n- 有小程序开发经验\n\n项目经验：\n1. 校园二手交易平台 - 前端负责人\n2. 在线教育系统 - 全栈开发'),
@@ -616,7 +616,7 @@ INSERT INTO applications (student_id, position_id, company_id, status, resume) V
 (12, 25, 10, 1, '张小龙的简历...');
 
 -- -----------------------------------------------------
--- 10. 插入面试测试数据
+-- 10. Seed interview records
 -- -----------------------------------------------------
 INSERT INTO interviews (application_id, student_id, position_id, company_id, interview_time, location, status, note) VALUES
 (3, 1, 8, 3, '2025-04-15 14:00:00', '字节跳动北京总部-海淀区北三环西路43号', 1, '请携带简历和身份证件，准时参加面试'),
@@ -626,14 +626,14 @@ INSERT INTO interviews (application_id, student_id, position_id, company_id, int
 (14, 8, 13, 4, '2025-04-19 14:00:00', '华为深圳总部-龙岗区坂田华为基地', 1, '嵌入式开发岗位面试');
 
 -- -----------------------------------------------------
--- 11. 插入就业记录测试数据
+-- 11. Seed employment records
 -- -----------------------------------------------------
 INSERT INTO employment_records (student_id, student_name, company_id, company_name, position_id, position_name, employment_status, sign_date, start_date, salary) VALUES
 (3, '王五', 1, '阿里巴巴集团', 3, '产品经理', 1, '2025-03-10 10:00:00', '2025-07-01 09:00:00', 32000.00),
 (7, '周九', 2, '腾讯科技', 6, 'iOS开发工程师', 2, '2025-02-15 14:00:00', '2025-03-15 09:00:00', 28000.00);
 
 -- -----------------------------------------------------
--- 12. 插入学生指导数据
+-- 12. Seed student guidance records
 -- -----------------------------------------------------
 INSERT INTO student_guidances (student_id, teacher_id, guidance_type, content, follow_up_status) VALUES
 (1, 1, '就业指导', '针对张三同学的就业方向进行分析，建议重点关注前端开发岗位，同时提升算法能力。', 1),
@@ -643,7 +643,7 @@ INSERT INTO student_guidances (student_id, teacher_id, guidance_type, content, f
 (6, 3, '实习指导', '孙八同学需要准备暑期实习，建议提前准备简历和面试。', 0);
 
 -- -----------------------------------------------------
--- 13. 插入指导信息测试数据
+-- 13. Seed guidance articles
 -- -----------------------------------------------------
 INSERT INTO guidances (title, category, content, cover_image, author_name, author_id, view_count, status) VALUES
 ('简历制作技巧大全', '简历指导', '本指南详细介绍了简历的制作方法，包括格式设计、内容撰写、常见错误等，帮助毕业生制作出优秀的求职简历。\n\n一、简历基本结构\n1. 个人信息：姓名、联系方式、邮箱\n2. 教育背景：学校、专业、学历、时间\n3. 技能特长：专业技能、语言能力\n4. 项目经验：项目名称、角色、成果\n5. 实习经历：公司、岗位、工作内容\n\n二、简历撰写要点\n1. 突出重点，与岗位匹配\n2. 量化成果，用数据说话\n3. 简洁明了，一页纸为宜\n4. 格式规范，无错别字', '/images/guide/resume.jpg', '王明教授', 1, 567, 1),
@@ -653,7 +653,7 @@ INSERT INTO guidances (title, category, content, cover_image, author_name, autho
 ('考研VS就业如何选择', '职业选择', '帮助毕业生在考研和就业之间做出适合自己的选择。\n\n一、考研的优势\n- 提升学历层次\n- 深入专业学习\n- 扩展人脉资源\n\n二、就业的优势\n- 积累工作经验\n- 经济独立\n- 提前了解职场\n\n三、如何选择\n- 结合个人兴趣\n- 考虑家庭情况\n- 分析行业前景', '/images/guide/choice.jpg', '陈静副教授', 5, 456, 1);
 
 -- -----------------------------------------------------
--- 14. 插入公告测试数据
+-- 14. Seed announcements
 -- -----------------------------------------------------
 INSERT INTO announcements (title, category, content, cover_image, author_name, author_type, author_id, is_top, view_count, status) VALUES
 ('关于举办2025年春季校园招聘会的通知', '招聘会通知', '各位同学：\n\n学校定于2025年4月20日在体育馆举办春季校园招聘会，届时将有阿里巴巴、腾讯、华为、百度、字节跳动等100+知名企业参加，提供岗位3000+，欢迎各年级同学积极参加。\n\n时间：2025年4月20日 9:00-17:00\n地点：学校体育馆\n\n注意事项：\n1. 请携带学生证入场\n2. 建议提前准备多份简历\n3. 着装得体，展现良好形象\n\n详情请关注就业信息网。', '/images/announcement/fair.jpg', '系统管理员', 'admin', 1, 1, 1234, 1),
@@ -663,7 +663,7 @@ INSERT INTO announcements (title, category, content, cover_image, author_name, a
 ('实习基地企业名单公布', '实习通知', '经学校审核，以下企业成为我校实习基地：\n\n互联网类：\n- 阿里巴巴\n- 腾讯\n- 字节跳动\n- 百度\n- 华为\n\n制造业类：\n- 比亚迪\n- 大疆\n- OPPO\n\n金融类：\n- 中国银行\n- 招商银行\n\n欢迎同学们选择实习基地企业进行实习。', '/images/announcement/intern.jpg', '系统管理员', 'admin', 1, 0, 345, 1);
 
 -- -----------------------------------------------------
--- 15. 插入就业信息测试数据
+-- 15. Seed employment info records
 -- -----------------------------------------------------
 INSERT INTO employment_infos (title, info_type, content, cover_image, author_name, author_type, author_id, view_count, status) VALUES
 ('2025届毕业生就业指导手册', '就业指导', '本手册详细介绍了毕业生就业流程、注意事项、政策解读等内容，帮助毕业生顺利就业。\n\n目录：\n第一章 就业政策解读\n第二章 求职准备\n第三章 简历制作\n第四章 面试技巧\n第五章 签约注意事项\n第六章 档案户口办理', '/images/info/handbook.jpg', '王明教授', 'teacher', 1, 156, 1),
@@ -673,7 +673,7 @@ INSERT INTO employment_infos (title, info_type, content, cover_image, author_nam
 ('公务员考试备考指南', '考公指南', '公务员考试备考全攻略：\n\n一、考试时间\n国考：每年11-12月\n省考：每年3-4月\n\n二、考试科目\n行测 + 申论\n\n三、备考建议\n1. 提前3-6个月开始准备\n2. 行测多刷题\n3. 申论多积累素材\n4. 关注时事政治', '/images/info/civil.jpg', '陈静副教授', 'teacher', 5, 345, 1);
 
 -- -----------------------------------------------------
--- 16. 插入招聘会测试数据
+-- 16. Seed job fair records
 -- -----------------------------------------------------
 INSERT INTO job_fairs (title, description, location, fair_time, organizer, companies, status) VALUES
 ('2025年春季校园招聘会', '本次招聘会将有阿里巴巴、腾讯、华为、百度等100+知名企业参加，提供岗位3000+，欢迎同学们积极参加。', '学校体育馆', '2025-04-20 09:00:00', '就业指导中心', '[1,2,3,4,5,6,7,8,9,10]', 1),
@@ -681,7 +681,7 @@ INSERT INTO job_fairs (title, description, location, fair_time, organizer, compa
 ('制造业专场招聘会', '本次招聘会专注于制造业，邀请华为、比亚迪、大疆等知名制造企业参加。', '学校就业中心大厅', '2025-05-15 09:00:00', '机械工程学院', '[4]', 1);
 
 -- -----------------------------------------------------
--- 17. 插入留言测试数据
+-- 17. Seed message records
 -- -----------------------------------------------------
 INSERT INTO messages (user_id, user_type, content, reply, reply_time, status) VALUES
 (1, 'student', '请问企业实习需要准备哪些材料？', '实习需要准备个人简历、成绩单、相关证书等材料，具体要求请参考企业发布的招聘信息。建议提前准备好中英文简历。', '2025-03-10 15:30:00', 1),
@@ -691,7 +691,7 @@ INSERT INTO messages (user_id, user_type, content, reply, reply_time, status) VA
 (8, 'student', '档案如何转移？', '档案转移流程：\n1. 确认档案接收单位\n2. 填写档案转移申请\n3. 学校邮寄档案\n\n详细流程请咨询学生处。', '2025-03-14 16:30:00', 1);
 
 -- -----------------------------------------------------
--- 18. 插入帖子测试数据
+-- 18. Seed community posts
 -- -----------------------------------------------------
 INSERT INTO posts (title, content, user_id, user_type, post_type, view_count, like_count, status) VALUES
 ('求职经验分享：我是如何拿到腾讯offer的', '分享一下我从准备简历到面试通过的整个过程，希望能对正在求职的同学有所帮助。\n\n一、准备阶段\n1. 算法刷题：LeetCode每天3道，坚持3个月\n2. 项目梳理：把简历上的项目都吃透\n3. 面经准备：收集岗位相关面试题\n\n二、面试过程\n1. 一面（技术面）：算法题+项目深挖\n2. 二面（技术面）：系统设计+场景题\n3. 三面（总监面）：职业规划+团队协作\n4. HR面：薪资谈判+入职时间\n\n三、心得体会\n保持自信，展现真实的自己最重要！', 3, 'student', '经验分享', 1567, 189, 1),
@@ -700,7 +700,7 @@ INSERT INTO posts (title, content, user_id, user_type, post_type, view_count, li
 ('实习面试常见问题汇总', '整理了一些实习面试中常见的问题，供大家参考。\n\n一、自我介绍\n请简单介绍一下自己\n\n二、项目经历\n介绍一下你简历上的项目\n项目中遇到的最大困难是什么\n\n三、技术问题\n熟悉哪些编程语言\n用过什么框架\n\n四、HR问题\n为什么选择我们公司\n你的职业规划是什么\n\n希望大家都能顺利通过面试！', 7, 'student', '面试经验', 456, 67, 1);
 
 -- -----------------------------------------------------
--- 19. 插入面试反馈测试数据
+-- 19. Seed interview feedback
 -- -----------------------------------------------------
 INSERT INTO interview_feedbacks (application_id, student_id, position_id, company_id, feedback_content, rating, feedback_time) VALUES
 (1, 1, 1, 1, '张三同学面试表现良好，前端基础知识扎实，项目经验丰富。建议加强算法能力的训练，提升解决复杂问题的能力。综合评价：优秀', 4, '2025-03-20 16:00:00'),
@@ -708,7 +708,7 @@ INSERT INTO interview_feedbacks (application_id, student_id, position_id, compan
 (6, 2, 7, 2, '面试官很专业，问题回答满意。李四同学对深度学习有一定了解，但实践经验还需加强。综合评价：中等', 3, '2025-03-22 10:00:00');
 
 -- -----------------------------------------------------
--- 20. 插入系统日志测试数据
+-- 20. Seed system logs
 -- -----------------------------------------------------
 INSERT INTO system_logs (user_id, user_type, action, description, ip_address, status) VALUES
 (1, 'student', '登录', '学生张三登录系统', '192.168.1.100', 1),
@@ -721,10 +721,10 @@ INSERT INTO system_logs (user_id, user_type, action, description, ip_address, st
 (2, 'admin', '审核企业', '管理员审核通过了美团点评企业信息', '192.168.1.50', 1);
 
 -- =====================================================
--- 数据初始化完成
+-- Seed initialization complete
 -- =====================================================
 
--- 查询表数据统计
+-- Query table row counts
 SELECT '数据初始化完成！统计信息如下：' AS message;
 SELECT
     (SELECT COUNT(*) FROM colleges) AS college_count,

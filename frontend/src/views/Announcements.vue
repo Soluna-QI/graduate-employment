@@ -1,6 +1,6 @@
 <template>
   <div class="announcements-page">
-    <!-- 顶部导航 -->
+    <!-- Top Navigation -->
     <header class="header">
       <div class="container">
         <div class="logo">毕业生就业管理系统</div>
@@ -23,9 +23,9 @@
       </div>
     </header>
 
-    <!-- 主要内容 -->
+    <!-- Main Content -->
     <main class="main-content">
-      <!-- 搜索和筛选 -->
+      <!-- Search and Filter -->
       <section class="hero-section">
         <div class="container">
           <h1 class="animate-slide-down">政策公告中心</h1>
@@ -44,7 +44,7 @@
         </div>
       </section>
 
-      <!-- 公告列表 -->
+      <!-- Announcement List -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -102,7 +102,7 @@
       </section>
     </main>
 
-    <!-- 详情弹窗 -->
+    <!-- Detail Modal -->
     <div v-if="showDetail && selectedAnnouncement" class="modal-overlay" @click="closeDetail">
       <div class="modal-content animate-scale-in" @click.stop>
         <button class="modal-close" @click="closeDetail">✕</button>
@@ -132,7 +132,7 @@
       </div>
     </div>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <p>&copy; 2024 毕业生就业管理系统. All rights reserved.</p>
@@ -143,10 +143,11 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { announcementApi } from '../api'
 
 const router = useRouter()
+const route = useRoute()
 
 const searchKeyword = ref('')
 const selectedCategory = ref('')
@@ -169,6 +170,9 @@ const userDashboard = computed(() => {
 onMounted(() => {
   loadUserInfo()
   loadAnnouncementList()
+  if (route.params.id) {
+    viewAnnouncement(Number(route.params.id))
+  }
 })
 
 const loadUserInfo = () => {
@@ -223,6 +227,7 @@ const closeDetail = () => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/login')
 }
 

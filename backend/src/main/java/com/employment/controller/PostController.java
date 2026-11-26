@@ -69,8 +69,18 @@ public class PostController {
     public ResponseEntity<Map<String, Object>> update(@PathVariable Integer id, @RequestBody Post post) {
         Map<String, Object> response = new HashMap<>();
         try {
-            post.setId(id);
-            Post updated = postRepository.save(post);
+            Post existing = postRepository.findById(id).orElse(null);
+            if (existing == null) {
+                response.put("success", false);
+                response.put("message", "内容不存在");
+                return ResponseEntity.status(404).body(response);
+            }
+            if (post.getTitle() != null) existing.setTitle(post.getTitle());
+            if (post.getContent() != null) existing.setContent(post.getContent());
+            if (post.getPostType() != null) existing.setPostType(post.getPostType());
+            if (post.getCoverImage() != null) existing.setCoverImage(post.getCoverImage());
+            if (post.getStatus() != null) existing.setStatus(post.getStatus());
+            Post updated = postRepository.save(existing);
             response.put("success", true);
             response.put("message", "更新成功");
             response.put("data", updated);

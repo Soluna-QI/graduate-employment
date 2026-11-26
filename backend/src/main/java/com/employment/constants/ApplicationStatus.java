@@ -1,37 +1,37 @@
 package com.employment.constants;
 
 /**
- * 投递申请状态常量
- * 状态流转规则：
- * 1. PENDING (1) -> VIEWED (2) [企业查看]
- * 2. VIEWED (2) -> INTERVIEW_INVITED (3) [企业邀请面试]
- * 3. VIEWED (2) -> REJECTED (6) [企业拒绝]
- * 4. INTERVIEW_INVITED (3) -> INTERVIEW_ACCEPTED (4) [学生接受]
- * 5. INTERVIEW_INVITED (3) -> REJECTED (6) [学生拒绝]
- * 6. INTERVIEW_ACCEPTED (4) -> HIRED (5) [企业录用]
- * 7. INTERVIEW_ACCEPTED (4) -> REJECTED (6) [企业未录用]
+ * Job application status constants and transition helpers.
+ * Transition rules:
+ * 1. PENDING (1) -> VIEWED (2) [company views resume]
+ * 2. VIEWED (2) -> INTERVIEW_INVITED (3) [company invites to interview]
+ * 3. VIEWED (2) -> REJECTED (6) [company rejects]
+ * 4. INTERVIEW_INVITED (3) -> INTERVIEW_ACCEPTED (4) [student accepts]
+ * 5. INTERVIEW_INVITED (3) -> REJECTED (6) [student declines]
+ * 6. INTERVIEW_ACCEPTED (4) -> HIRED (5) [company hires]
+ * 7. INTERVIEW_ACCEPTED (4) -> REJECTED (6) [company declines after interview]
  */
 public class ApplicationStatus {
-    // 待处理（学生投递后的初始状态）
+    // Initial status after student submits resume
     public static final Integer PENDING = 1;
 
-    // 已查看（企业查看了简历）
+    // Company has reviewed the application
     public static final Integer VIEWED = 2;
 
-    // 面试邀请（企业发送面试邀请）
+    // Company sent an interview invitation
     public static final Integer INTERVIEW_INVITED = 3;
 
-    // 面试已接受（学生接受面试邀请）
+    // Student accepted the interview invitation
     public static final Integer INTERVIEW_ACCEPTED = 4;
 
-    // 已录用（面试后企业录用）
+    // Student has been hired
     public static final Integer HIRED = 5;
 
-    // 已拒绝（任何流程中的拒绝）
+    // Application rejected or declined
     public static final Integer REJECTED = 6;
 
     /**
-     * 获取状态的中文描述
+     * Returns localized display name for a status code.
      */
     public static String getStatusName(Integer status) {
         if (status == null) return "未知";
@@ -44,58 +44,43 @@ public class ApplicationStatus {
         return "未知状态";
     }
 
-    /**
-     * 判断学生是否可以取消投递（仅在PENDING或VIEWED状态）
-     */
+    /** Returns true when student can cancel the application (PENDING or VIEWED). */
     public static boolean canStudentCancel(Integer status) {
-        return status != null && (status == PENDING || status == VIEWED);
+        return PENDING.equals(status) || VIEWED.equals(status);
     }
 
-    /**
-     * 判断学生是否可以接受面试（仅在INTERVIEW_INVITED状态）
-     */
+    /** Returns true when student can accept an interview invitation. */
     public static boolean canStudentAcceptInterview(Integer status) {
-        return status != null && status == INTERVIEW_INVITED;
+        return INTERVIEW_INVITED.equals(status);
     }
 
-    /**
-     * 判断学生是否可以拒绝面试（仅在INTERVIEW_INVITED状态）
-     */
+    /** Returns true when student can decline an interview invitation. */
     public static boolean canStudentRejectInterview(Integer status) {
-        return status != null && status == INTERVIEW_INVITED;
+        return INTERVIEW_INVITED.equals(status);
     }
 
-    /**
-     * 判断企业是否可以查看简历（仅在PENDING状态）
-     */
+    /** Returns true when company can mark the resume as viewed. */
     public static boolean canCompanyView(Integer status) {
-        return status != null && status == PENDING;
+        return PENDING.equals(status);
     }
 
-    /**
-     * 判断企业是否可以邀请面试（仅在VIEWED状态）
-     */
+    /** Returns true when company can send an interview invitation. */
     public static boolean canCompanyInviteInterview(Integer status) {
-        return status != null && status == VIEWED;
+        return VIEWED.equals(status);
     }
 
-    /**
-     * 判断企业是否可以拒绝投递（仅在VIEWED或INTERVIEW_ACCEPTED状态）
-     */
+    /** Returns true when company can reject the application. */
     public static boolean canCompanyReject(Integer status) {
-        return status != null && (status == VIEWED || status == INTERVIEW_ACCEPTED);
+        return PENDING.equals(status) || VIEWED.equals(status)
+                || INTERVIEW_INVITED.equals(status) || INTERVIEW_ACCEPTED.equals(status);
     }
 
-    /**
-     * 判断企业是否可以录用（仅在INTERVIEW_ACCEPTED状态）
-     */
+    /** Returns true when company can hire the applicant. */
     public static boolean canCompanyHire(Integer status) {
-        return status != null && status == INTERVIEW_ACCEPTED;
+        return INTERVIEW_INVITED.equals(status) || INTERVIEW_ACCEPTED.equals(status);
     }
 
-    /**
-     * 企业查看简历的状态流转
-     */
+    /** Transition application status when viewed by company. */
     public static Integer view(Integer status) {
         if (!canCompanyView(status)) {
             throw new IllegalArgumentException("当前状态不允许查看简历");
@@ -103,9 +88,7 @@ public class ApplicationStatus {
         return VIEWED;
     }
 
-    /**
-     * 企业邀请面试的状态流转
-     */
+    /** Transition application status when company invites student to interview. */
     public static Integer inviteInterview(Integer status) {
         if (!canCompanyInviteInterview(status)) {
             throw new IllegalArgumentException("当前状态不允许邀请面试");
@@ -113,9 +96,7 @@ public class ApplicationStatus {
         return INTERVIEW_INVITED;
     }
 
-    /**
-     * 企业拒绝的状态流转
-     */
+    /** Transition application status when rejected by company. */
     public static Integer reject(Integer status) {
         if (!canCompanyReject(status)) {
             throw new IllegalArgumentException("当前状态不允许拒绝");
@@ -123,9 +104,7 @@ public class ApplicationStatus {
         return REJECTED;
     }
 
-    /**
-     * 学生接受面试的状态流转
-     */
+    /** Transition application status when student accepts interview invitation. */
     public static Integer acceptInterview(Integer status) {
         if (!canStudentAcceptInterview(status)) {
             throw new IllegalArgumentException("当前状态不允许接受面试");
@@ -133,9 +112,7 @@ public class ApplicationStatus {
         return INTERVIEW_ACCEPTED;
     }
 
-    /**
-     * 学生拒绝面试的状态流转
-     */
+    /** Transition application status when student declines interview invitation. */
     public static Integer rejectInterview(Integer status) {
         if (!canStudentRejectInterview(status)) {
             throw new IllegalArgumentException("当前状态不允许拒绝面试");
@@ -143,9 +120,7 @@ public class ApplicationStatus {
         return REJECTED;
     }
 
-    /**
-     * 企业录用的状态流转
-     */
+    /** Transition application status when company hires the student. */
     public static Integer hire(Integer status) {
         if (!canCompanyHire(status)) {
             throw new IllegalArgumentException("当前状态不允许录用");

@@ -1,6 +1,6 @@
 <template>
   <div class="home-page">
-    <!-- 顶部导航 -->
+    <!-- Top Navigation -->
     <header class="header">
       <div class="container">
         <div class="logo">毕业生就业管理系统</div>
@@ -8,7 +8,10 @@
           <router-link to="/" class="active">首页</router-link>
           <router-link to="/positions">招聘信息</router-link>
           <router-link to="/guidance">就业指导</router-link>
+          <router-link to="/employment-info">就业信息</router-link>
           <router-link to="/announcements">政策公告</router-link>
+          <router-link to="/job-fairs">招聘会</router-link>
+          <router-link to="/statistics">数据统计</router-link>
           <router-link to="/messages">留言咨询</router-link>
           <div v-if="!userInfo" class="auth-buttons">
             <router-link to="/login">登录</router-link>
@@ -23,9 +26,9 @@
       </div>
     </header>
 
-    <!-- 主要内容区域 -->
+    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- 搜索和统计 -->
+      <!-- Hero Search and Stats -->
       <section class="hero-section">
         <div class="container">
           <h1>欢迎来到毕业生就业管理系统</h1>
@@ -59,7 +62,7 @@
         </div>
       </section>
 
-      <!-- 最新就业信息 -->
+      <!-- Latest Employment News -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -87,7 +90,7 @@
         </div>
       </section>
 
-      <!-- 热门职位 -->
+      <!-- Hot Positions -->
       <section class="section bg-light">
         <div class="container">
           <div class="section-header">
@@ -105,7 +108,7 @@
         </div>
       </section>
 
-      <!-- 就业指导 -->
+      <!-- Career Guidance -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -133,7 +136,7 @@
         </div>
       </section>
 
-      <!-- 政策公告 -->
+      <!-- Policy Announcements -->
       <section class="section bg-light">
         <div class="container">
           <div class="section-header">
@@ -153,7 +156,7 @@
         </div>
       </section>
 
-      <!-- 即将举行的招聘会 -->
+      <!-- Upcoming Job Fairs -->
       <section class="section" v-if="jobFairList.length > 0">
         <div class="container">
           <div class="section-header">
@@ -174,7 +177,7 @@
       </section>
     </main>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <p>&copy; 2024 毕业生就业管理系统. All rights reserved.</p>
@@ -184,7 +187,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { positionApi, employmentInfoApi, guidanceApi, announcementApi, jobFairApi, companyApi } from '../api'
 
@@ -204,7 +207,7 @@ const stats = ref({
   jobFairs: 0
 })
 
-// 动画数字
+// Animated stat counters
 const animatedStats = ref({
   positions: 0,
   companies: 0,
@@ -212,7 +215,7 @@ const animatedStats = ref({
   jobFairs: 0
 })
 
-// 数字动画函数
+// Incrementally animate numeric counters
 const animateNumber = (key, target) => {
   const current = animatedStats.value[key]
   const diff = target - current
@@ -233,7 +236,7 @@ const animateNumber = (key, target) => {
   }, 30)
 }
 
-// 监听stats变化，触发动画
+// Animate counters when stats change
 watch(stats, (newStats) => {
   Object.keys(newStats).forEach(key => {
     animateNumber(key, newStats[key])
@@ -250,6 +253,8 @@ const userDashboard = computed(() => {
   return '#'
 })
 
+let statsRefreshTimer = null
+
 onMounted(() => {
   loadUserInfo()
   loadEmploymentInfo()
@@ -258,11 +263,18 @@ onMounted(() => {
   loadAnnouncements()
   loadJobFairs()
   loadStats()
-  
-  // 每30秒自动刷新统计数据
-  setInterval(() => {
+
+  // Auto-refresh homepage stats every 30s
+  statsRefreshTimer = setInterval(() => {
     loadStats()
   }, 30000)
+})
+
+onUnmounted(() => {
+  if (statsRefreshTimer) {
+    clearInterval(statsRefreshTimer)
+    statsRefreshTimer = null
+  }
 })
 
 const loadUserInfo = () => {
@@ -371,6 +383,7 @@ const formatDateTime = (date) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   userInfo.value = null
   router.push('/login')
 }

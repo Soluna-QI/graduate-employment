@@ -42,13 +42,13 @@
       </div>
 
       <div v-else-if="position" class="detail-container animate-slide-up">
-        <!-- 返回按钮 -->
+        <!-- Back Button -->
         <button @click="goBack" class="back-btn hover-lift">
           <span class="btn-icon">←</span>
           返回职位列表
         </button>
 
-        <!-- 职位主信息卡片 -->
+        <!-- Primary Position Info Card -->
         <div class="main-card hover-lift">
           <div class="company-header">
             <div class="company-logo">
@@ -92,9 +92,9 @@
           </div>
         </div>
 
-        <!-- 详细信息区域 -->
+        <!-- Detailed Information Grid -->
         <div class="info-grid">
-          <!-- 职位描述 -->
+          <!-- Job Description -->
           <div class="info-card hover-lift">
             <div class="card-header">
               <span class="card-icon">📝</span>
@@ -106,7 +106,7 @@
             </div>
           </div>
 
-          <!-- 任职要求 -->
+          <!-- Requirements -->
           <div class="info-card hover-lift">
             <div class="card-header">
               <span class="card-icon">🎯</span>
@@ -118,7 +118,7 @@
             </div>
           </div>
 
-          <!-- 工作地点 -->
+          <!-- Work Location -->
           <div class="info-card hover-lift">
             <div class="card-header">
               <span class="card-icon">📍</span>
@@ -129,7 +129,7 @@
             </div>
           </div>
 
-          <!-- 薪资待遇 -->
+          <!-- Compensation Range -->
           <div class="info-card salary-card hover-lift">
             <div class="card-header">
               <span class="card-icon">💵</span>
@@ -146,7 +146,7 @@
           </div>
         </div>
 
-        <!-- 操作按钮 -->
+        <!-- Action Buttons -->
         <div class="action-section animate-fade-in">
           <button v-if="!hasApplied" @click="handleApply" :disabled="applying" class="apply-btn hover-lift ripple-effect">
             <span class="btn-icon">📨</span>
@@ -264,6 +264,7 @@ const handleApply = async () => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/')
 }
 
@@ -754,7 +755,7 @@ const goBack = () => {
   margin: 0 0 25px;
 }
 
-/* 动画 */
+/* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }

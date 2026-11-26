@@ -1,5 +1,6 @@
 package com.employment.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -29,14 +30,24 @@ public class Application {
     private Integer status = 1;
 
     @Column(columnDefinition = "TEXT")
+    @JsonAlias({"resume_file"})
     private String resume;
 
     @JsonProperty("apply_time")
     @Column(name = "apply_time", updatable = false)
     private LocalDateTime applyTime;
 
+    @Transient
+    @JsonProperty("resume_file")
+    public String getResumeFile() {
+        return resume;
+    }
+
     @PrePersist
     protected void onCreate() {
         applyTime = LocalDateTime.now();
+        if (status == null) {
+            status = 1;
+        }
     }
 }

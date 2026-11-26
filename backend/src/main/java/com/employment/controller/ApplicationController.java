@@ -18,7 +18,7 @@ public class ApplicationController {
     @Autowired
     private ApplicationService applicationService;
 
-    // 投递简历
+    // Submit a job application
     @PostMapping
     public ResponseEntity<?> apply(@RequestBody Application application) {
         try {
@@ -36,7 +36,7 @@ public class ApplicationController {
         }
     }
 
-    // 获取学生的投递记录
+    // List applications for a student
     @GetMapping("/student/{studentId}")
     public ResponseEntity<?> getByStudentId(@PathVariable Integer studentId) {
         try {
@@ -55,7 +55,7 @@ public class ApplicationController {
         }
     }
 
-    // 获取企业的投递记录
+    // List applications for a company
     @GetMapping("/company/{companyId}")
     public ResponseEntity<?> getByCompanyId(@PathVariable Integer companyId) {
         try {
@@ -74,7 +74,7 @@ public class ApplicationController {
         }
     }
 
-    // 更新投递状态
+    // Update application status directly
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStatus(@PathVariable Integer id, @RequestBody Map<String, Integer> request) {
         try {
@@ -93,7 +93,7 @@ public class ApplicationController {
         }
     }
 
-    // 取消投递
+    // Withdraw/cancel an application
     @DeleteMapping("/{id}")
     public ResponseEntity<?> cancel(@PathVariable Integer id) {
         try {
@@ -110,9 +110,9 @@ public class ApplicationController {
         }
     }
 
-    // ========== 以下是具体的业务操作接口 ==========
+    // ========== Workflow Action Endpoints ==========
 
-    // 企业查看简历
+    // Mark application as viewed by company
     @PutMapping("/{id}/view")
     public ResponseEntity<?> view(@PathVariable Integer id) {
         try {
@@ -130,7 +130,7 @@ public class ApplicationController {
         }
     }
 
-    // 企业邀请面试
+    // Send interview invitation
     @PutMapping("/{id}/invite")
     public ResponseEntity<?> invite(@PathVariable Integer id) {
         try {
@@ -148,7 +148,7 @@ public class ApplicationController {
         }
     }
 
-    // 企业拒绝投递
+    // Reject application by company
     @PutMapping("/{id}/reject")
     public ResponseEntity<?> reject(@PathVariable Integer id) {
         try {
@@ -166,7 +166,7 @@ public class ApplicationController {
         }
     }
 
-    // 学生接受面试邀请
+    // Student accepts interview invitation
     @PutMapping("/{id}/accept")
     public ResponseEntity<?> accept(@PathVariable Integer id) {
         try {
@@ -184,7 +184,25 @@ public class ApplicationController {
         }
     }
 
-    // 企业录用学生
+    // Student declines interview invitation
+    @PutMapping("/{id}/reject-interview")
+    public ResponseEntity<?> rejectInterview(@PathVariable Integer id) {
+        try {
+            Application updatedApplication = applicationService.rejectInterview(id);
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("message", "已拒绝面试邀请");
+            response.put("data", updatedApplication);
+            return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+
+    // Hire applicant and sync employment record
     @PutMapping("/{id}/hire")
     public ResponseEntity<?> hire(@PathVariable Integer id) {
         try {

@@ -12,7 +12,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // 处理404错误
+    // Handle 404 Not Found errors
     @ExceptionHandler(NoHandlerFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(NoHandlerFoundException ex) {
         Map<String, Object> response = new HashMap<>();
@@ -23,7 +23,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
-    // 处理运行时异常
+    // Handle business runtime exceptions
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Map<String, Object>> handleRuntimeException(RuntimeException ex) {
         Map<String, Object> response = new HashMap<>();
@@ -32,13 +32,12 @@ public class GlobalExceptionHandler {
         response.put("message", ex.getMessage());
         response.put("timestamp", System.currentTimeMillis());
 
-        // 打印堆栈信息到控制台
         ex.printStackTrace();
 
         return ResponseEntity.badRequest().body(response);
     }
 
-    // 处理所有异常（包括500错误）
+    // Handle unexpected server exceptions (HTTP 500)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleException(Exception ex) {
         Map<String, Object> response = new HashMap<>();
@@ -48,9 +47,8 @@ public class GlobalExceptionHandler {
         response.put("detail", ex.getClass().getSimpleName());
         response.put("timestamp", System.currentTimeMillis());
 
-        // 打印完整的堆栈信息到控制台
         System.err.println("========================================");
-        System.err.println("服务器内部错误:");
+        System.err.println("Unexpected internal server error:");
         System.err.println("========================================");
         ex.printStackTrace();
         System.err.println("========================================");

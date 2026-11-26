@@ -1,30 +1,50 @@
 import axios from 'axios'
 
-// 创建axios实例
+/**
+ * Shared Axios instance for backend `/api` communication.
+ * Attaches JWT Bearer tokens when present and unwraps `response.data`.
+ */
 const request = axios.create({
-  baseURL: '/api',
-  timeout: 10000
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  timeout: 8000,
+  headers: {
+    'Content-Type': 'application/json'
+  }
 })
 
-// 请求拦截器
 request.interceptors.request.use(
   config => {
+    const token = localStorage.getItem('token')
+    if (token) {
+      config.headers = config.headers || {}
+      config.headers.Authorization = `Bearer ${token}`
+    }
     return config
   },
-  error => {
-    return Promise.reject(error)
-  }
+  error => Promise.reject(error)
 )
 
-// 响应拦截器
 request.interceptors.response.use(
-  response => {
-    return response.data
-  },
-  error => {
-    console.error('请求错误:', error)
-    return Promise.reject(error)
-  }
+  response => response.data,
+  error => Promise.reject(error)
 )
+
+/**
+ * Returns true when an error indicates the Spring Boot backend is unreachable
+ * or Vite dev proxy failed to connect (as opposed to an explicit 4xx business error).
+ */
+export const isBackendUnavailable = (error) => {
+  if (!error) return false
+  if (error.code === 'ECONNABORTED' || error.code === 'ERR_NETWORK') return true
+  if (!error.response) return true
+  const status = error.response.status
+  if (status === 404 && typeof error.response.data === 'string') return true
+  if (status >= 502) return true
+  // Vite proxy returns HTTP 500 with empty/string body when localhost:8080 is down
+  if (status === 500 && (!error.response.data || typeof error.response.data === 'string')) {
+    return true
+  }
+  return false
+}
 
 export default request

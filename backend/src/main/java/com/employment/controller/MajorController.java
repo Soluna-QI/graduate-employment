@@ -100,8 +100,14 @@ public class MajorController {
                 return ResponseEntity.status(404).body(response);
             }
 
-            major.setId(id);
-            Major updatedMajor = majorRepository.save(major);
+            if (major.getCollegeId() != null) existingMajor.setCollegeId(major.getCollegeId());
+            if (major.getName() != null) existingMajor.setName(major.getName());
+            if (major.getCode() != null) existingMajor.setCode(major.getCode());
+            if (major.getDescription() != null) existingMajor.setDescription(major.getDescription());
+            if (major.getDegree() != null) existingMajor.setDegree(major.getDegree());
+            if (major.getDuration() != null) existingMajor.setDuration(major.getDuration());
+            if (major.getStatus() != null) existingMajor.setStatus(major.getStatus());
+            Major updatedMajor = majorRepository.save(existingMajor);
             response.put("success", true);
             response.put("message", "更新专业成功");
             response.put("data", updatedMajor);

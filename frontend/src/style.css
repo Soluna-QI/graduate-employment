@@ -32,9 +32,9 @@ body {
   overflow-x: hidden;
 }
 
-/* ========== 全局动画关键帧 ========== */
+/* ========== Global Keyframe Animations ========== */
 
-/* 淡入动画 */
+/* Fade in */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -44,7 +44,7 @@ body {
   }
 }
 
-/* 从上滑入 */
+/* Slide down from top */
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -56,7 +56,7 @@ body {
   }
 }
 
-/* 从下滑入 */
+/* Slide up from bottom */
 @keyframes slideUp {
   from {
     opacity: 0;
@@ -68,7 +68,7 @@ body {
   }
 }
 
-/* 从左滑入 */
+/* Slide in from left */
 @keyframes slideLeft {
   from {
     opacity: 0;
@@ -80,7 +80,7 @@ body {
   }
 }
 
-/* 从右滑入 */
+/* Slide in from right */
 @keyframes slideRight {
   from {
     opacity: 0;
@@ -92,7 +92,7 @@ body {
   }
 }
 
-/* 缩放弹入 */
+/* Scale pop in */
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -104,7 +104,7 @@ body {
   }
 }
 
-/* 弹跳动画 */
+/* Bounce */
 @keyframes bounce {
   0%, 20%, 50%, 80%, 100% {
     transform: translateY(0);
@@ -117,7 +117,7 @@ body {
   }
 }
 
-/* 脉冲动画 */
+/* Pulse */
 @keyframes pulse {
   0% {
     transform: scale(1);
@@ -130,7 +130,7 @@ body {
   }
 }
 
-/* 旋转动画 */
+/* Spin */
 @keyframes rotate {
   from {
     transform: rotate(0deg);
@@ -140,7 +140,7 @@ body {
   }
 }
 
-/* 摇晃动画 */
+/* Shake */
 @keyframes shake {
   0%, 100% {
     transform: translateX(0);
@@ -153,7 +153,7 @@ body {
   }
 }
 
-/* 闪烁动画 */
+/* Shimmer */
 @keyframes flash {
   0%, 50%, 100% {
     opacity: 1;
@@ -163,7 +163,7 @@ body {
   }
 }
 
-/* 光环扩散 */
+/* Pulse ring */
 @keyframes ripple {
   0% {
     transform: scale(1);
@@ -175,7 +175,7 @@ body {
   }
 }
 
-/* 渐变流动 */
+/* Gradient flow */
 @keyframes gradientFlow {
   0% {
     background-position: 0% 50%;
@@ -188,7 +188,7 @@ body {
   }
 }
 
-/* 浮动动画 */
+/* Float */
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
@@ -198,7 +198,7 @@ body {
   }
 }
 
-/* 发光动画 */
+/* Glow */
 @keyframes glow {
   0%, 100% {
     box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
@@ -208,7 +208,7 @@ body {
   }
 }
 
-/* 弹出动画 */
+/* Pop */
 @keyframes popIn {
   0% {
     opacity: 0;
@@ -223,7 +223,7 @@ body {
   }
 }
 
-/* 翻转动画 */
+/* Flip */
 @keyframes flip {
   0% {
     transform: perspective(400px) rotateY(0);
@@ -233,7 +233,7 @@ body {
   }
 }
 
-/* 3D旋转进入 */
+/* 3D rotate enter */
 @keyframes rotate3DIn {
   from {
     opacity: 0;
@@ -245,7 +245,7 @@ body {
   }
 }
 
-/* ========== 全局动画类 ========== */
+/* ========== Global Animation Classes ========== */
 
 .animate-fade-in {
   animation: fadeIn 0.6s ease-out;
@@ -303,9 +303,9 @@ body {
   animation: popIn 0.5s ease-out;
 }
 
-/* ========== 过渡效果 ========== */
+/* ========== Transition Effects ========== */
 
-/* 悬停放大 */
+/* Hover scale */
 .hover-scale {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -315,7 +315,7 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
-/* 悬停上移 */
+/* Hover lift */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -325,12 +325,12 @@ body {
   box-shadow: var(--shadow-glow);
 }
 
-/* 悬停发光 */
+/* Hover glow */
 .hover-glow:hover {
   box-shadow: var(--shadow-glow);
 }
 
-/* 悬停渐变 */
+/* Hover gradient shift */
 .hover-gradient {
   background-size: 200% 200%;
   transition: background 0.5s ease;
@@ -340,7 +340,7 @@ body {
   animation: gradientFlow 3s ease infinite;
 }
 
-/* 链接样式 */
+/* Link styles */
 a {
   color: var(--primary-color);
   text-decoration: none;
@@ -357,14 +357,14 @@ a:hover {
   min-height: 100vh;
 }
 
-/* ========== 响应式容器 ========== */
+/* ========== Responsive Container ========== */
 .container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* ========== 按钮样式（增强版）========== */
+/* ========== Button Styles (Enhanced) ========== */
 button {
   padding: 12px 24px;
   border: none;
@@ -418,7 +418,7 @@ button:disabled::before {
   display: none;
 }
 
-/* ========== 输入框样式（增强版）========== */
+/* ========== Input Styles (Enhanced) ========== */
 input,
 select,
 textarea {
@@ -452,7 +452,7 @@ textarea:focus::placeholder {
   color: transparent;
 }
 
-/* ========== 表单样式 ========== */
+/* ========== Form Styles ========== */
 .form-group {
   margin-bottom: 20px;
   position: relative;
@@ -470,7 +470,7 @@ textarea:focus::placeholder {
   color: var(--primary-color);
 }
 
-/* ========== 卡片样式（增强版）========== */
+/* ========== Card Styles (Enhanced) ========== */
 .card {
   background: var(--white);
   border-radius: 12px;
@@ -502,7 +502,7 @@ textarea:focus::placeholder {
   transform: translateY(-5px);
 }
 
-/* ========== 加载动画 ========== */
+/* ========== Loading Animations ========== */
 .loading-spinner {
   width: 40px;
   height: 40px;
@@ -513,7 +513,7 @@ textarea:focus::placeholder {
   margin: 20px auto;
 }
 
-/* ========== 工具类 ========== */
+/* ========== Utility Classes ========== */
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .text-right { text-align: right; }
@@ -527,7 +527,7 @@ textarea:focus::placeholder {
 .flex-center { display: flex; align-items: center; justify-content: center; }
 .flex-between { display: flex; align-items: center; justify-content: space-between; }
 
-/* ========== 粒子背景 ========== */
+/* ========== Particle Background ========== */
 .particles {
   position: fixed;
   top: 0;
@@ -548,7 +548,7 @@ textarea:focus::placeholder {
   animation: float 6s ease-in-out infinite;
 }
 
-/* ========== 滚动条样式 ========== */
+/* ========== Scrollbar Styles ========== */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -566,13 +566,13 @@ textarea:focus::placeholder {
   background: var(--secondary-color);
 }
 
-/* ========== 选中效果 ========== */
+/* ========== Text Selection Styles ========== */
 ::selection {
   background: var(--primary-color);
   color: white;
 }
 
-/* ========== 打字机效果 ========== */
+/* ========== Typewriter Effect ========== */
 @keyframes typing {
   from { width: 0; }
   to { width: 100%; }
@@ -590,7 +590,7 @@ textarea:focus::placeholder {
   animation: typing 3s steps(40) 1s forwards, blink 0.75s step-end infinite;
 }
 
-/* ========== 波纹效果 ========== */
+/* ========== Ripple Effect ========== */
 .ripple-effect {
   position: relative;
   overflow: hidden;

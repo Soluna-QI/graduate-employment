@@ -10,13 +10,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
-  base: '/',  // 静态资源基础路径
+  base: '/',
   server: {
-    port: 5000,  // 开发服务器端口
+    port: 5173,
     host: '0.0.0.0',
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8080',
         changeOrigin: true
       }
     }

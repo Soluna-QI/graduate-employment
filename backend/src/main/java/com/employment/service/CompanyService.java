@@ -2,8 +2,11 @@ package com.employment.service;
 
 import com.employment.entity.Company;
 import com.employment.repository.CompanyRepository;
+import com.employment.util.PasswordUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -13,67 +16,90 @@ public class CompanyService {
     @Autowired
     private CompanyRepository companyRepository;
 
-    // 企业注册
+    @Autowired
+    private PasswordUtil passwordUtil;
+
     public Company register(Company company) {
         Optional<Company> existingCompany = companyRepository.findByUsername(company.getUsername());
         if (existingCompany.isPresent()) {
             throw new RuntimeException("用户名已存在");
         }
+        company.setPassword(passwordUtil.encode(company.getPassword()));
+        if (company.getAuditStatus() == null) {
+            company.setAuditStatus(0);
+        }
+        if (company.getStatus() == null) {
+            company.setStatus(1);
+        }
         return companyRepository.save(company);
     }
 
-    // 企业登录
     public Company login(String username, String password) {
-        Optional<Company> company = companyRepository.findByUsername(username);
-        if (company.isEmpty()) {
-            throw new RuntimeException("用户名不存在");
+        Company company = companyRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("用户名不存在"));
+        if (Integer.valueOf(0).equals(company.getStatus())) {
+            throw new RuntimeException("该企业账号已被禁用，请联系管理员");
         }
-        if (!company.get().getPassword().equals(password)) {
+        if (!passwordUtil.matches(password, company.getPassword())) {
             throw new RuntimeException("密码错误");
         }
-        return company.get();
+        if (passwordUtil.needsUpgrade(company.getPassword())) {
+            company.setPassword(passwordUtil.encode(password));
+            companyRepository.save(company);
+        }
+        return company;
     }
 
-    // 根据ID获取企业信息
     public Company getCompanyById(Integer id) {
         return companyRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("企业不存在"));
     }
 
-    // 更新企业信息
     public Company updateCompany(Integer id, Company company) {
         Company existingCompany = getCompanyById(id);
         if (company.getCompanyName() != null) existingCompany.setCompanyName(company.getCompanyName());
-        if (company.getPassword() != null) existingCompany.setPassword(company.getPassword());
+        if (StringUtils.hasText(company.getPassword())) {
+            existingCompany.setPassword(passwordUtil.encode(company.getPassword()));
+        }
         if (company.getContactPerson() != null) existingCompany.setContactPerson(company.getContactPerson());
         if (company.getPhone() != null) existingCompany.setPhone(company.getPhone());
         if (company.getEmail() != null) existingCompany.setEmail(company.getEmail());
         if (company.getAddress() != null) existingCompany.setAddress(company.getAddress());
         if (company.getDescription() != null) existingCompany.setDescription(company.getDescription());
         if (company.getLogo() != null) existingCompany.setLogo(company.getLogo());
+        if (company.getBusinessLicense() != null) existingCompany.setBusinessLicense(company.getBusinessLicense());
         if (company.getStatus() != null) existingCompany.setStatus(company.getStatus());
         return companyRepository.save(existingCompany);
     }
 
-    // 获取所有企业
+    public Company updateStatus(Integer id, Integer status) {
+        Company company = getCompanyById(id);
+        company.setStatus(status);
+        return companyRepository.save(company);
+    }
+
+    public void deleteCompany(Integer id) {
+        if (!companyRepository.existsById(id)) {
+            throw new RuntimeException("企业不存在");
+        }
+        companyRepository.deleteById(id);
+    }
+
     public List<Company> getAllCompanies() {
         return companyRepository.findAll();
     }
 
-    // 获取待审核企业
     public List<Company> getPendingAudit() {
         return companyRepository.findByAuditStatus(0);
     }
 
-    // 审核企业
     public Company auditCompany(Integer id, Integer auditStatus, String auditRemark) {
         Company company = getCompanyById(id);
         company.setAuditStatus(auditStatus);
         if (auditRemark != null) {
             company.setAuditRemark(auditRemark);
         }
-        // 审核通过后自动启用账号
-        if (auditStatus == 1) {
+        if (Integer.valueOf(1).equals(auditStatus)) {
             company.setStatus(1);
         }
         return companyRepository.save(company);

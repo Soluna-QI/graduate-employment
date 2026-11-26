@@ -1,29 +1,28 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 spring:
-  application:
-    name: graduate-employment-system
-
   datasource:
-    url: jdbc:postgresql://cp-vivid-sun-1e964021.pg2.aidap-global.cn-beijing.volces.com:5432/Database_1767949495759?sslmode=require
-    username: user_7592978537590636563
-    password: d16a3241-36df-443d-9e2a-2fac30df60ff
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/employment_system?sslmode=require}
+    username: ${DB_USERNAME:employment_user}
+    password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
-
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 30000
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: false
     properties:
       hibernate:
-        format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
-
-  jackson:
-    time-zone: GMT+8
+  web:
+    resources:
+      static-locations: classpath:/static/
 
 logging:
   level:
     root: INFO
-    com.employment: DEBUG
+    com.employment: INFO

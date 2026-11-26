@@ -1,6 +1,6 @@
 <template>
   <div class="position-list-page">
-    <!-- 顶部导航 -->
+    <!-- Top Navigation -->
     <header class="header">
       <div class="container">
         <div class="logo">毕业生就业管理系统</div>
@@ -23,9 +23,9 @@
       </div>
     </header>
 
-    <!-- 主要内容 -->
+    <!-- Main Content -->
     <main class="main-content">
-      <!-- 搜索和筛选 -->
+      <!-- Search and Filter -->
       <section class="hero-section">
         <div class="container">
           <h1 class="animate-slide-down">招聘职位中心</h1>
@@ -53,7 +53,7 @@
         </div>
       </section>
 
-      <!-- 职位列表 -->
+      <!-- Position List -->
       <section class="section">
         <div class="container">
           <div class="section-header">
@@ -124,7 +124,7 @@
       </section>
     </main>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <p>&copy; 2024 毕业生就业管理系统. All rights reserved.</p>
@@ -135,10 +135,11 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { positionApi } from '../api'
 
 const router = useRouter()
+const route = useRoute()
 
 const positions = ref([])
 const loading = ref(false)
@@ -186,6 +187,9 @@ const filteredPositions = computed(() => {
 })
 
 onMounted(() => {
+  if (route.query.keyword) {
+    searchKeyword.value = String(route.query.keyword)
+  }
   loadPositions()
 })
 
@@ -204,7 +208,7 @@ const loadPositions = async () => {
 }
 
 const handleSearch = () => {
-  // 搜索逻辑已通过computed实现
+  // Search filtering is handled via computed property
 }
 
 const filterByType = (type) => {
@@ -227,6 +231,7 @@ const viewDetail = (id) => {
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/')
 }
 
@@ -672,7 +677,7 @@ const getJobTypeClass = (type) => {
   margin: 0;
 }
 
-/* 动画类 */
+/* Animation utility classes */
 .animate-slide-down {
   animation: fadeInDown 0.6s ease-out;
 }

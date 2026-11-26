@@ -10,7 +10,7 @@ import java.util.Map;
 @Controller
 public class HomeController {
 
-    // 健康检查接口
+    // Health check endpoint
     @GetMapping("/health")
     @ResponseBody
     public Map<String, Object> health() {
@@ -21,7 +21,7 @@ public class HomeController {
         return response;
     }
 
-    // API信息接口
+    // API metadata endpoint
     @GetMapping("/api/info")
     @ResponseBody
     public Map<String, Object> apiInfo() {
@@ -47,7 +47,7 @@ public class HomeController {
         return response;
     }
 
-    // 前端路由 - 所有非API的GET请求都返回index.html（支持SPA）
+    // Forward SPA frontend routes to index.html
     @GetMapping(value = {"/login", "/register", "/positions", "/positions/{id}", "/student/dashboard", "/company/dashboard"})
     public String forwardToIndex() {
         return "forward:/index.html";

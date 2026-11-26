@@ -1,5 +1,6 @@
 package com.employment.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -14,6 +15,7 @@ public class Major {
     private Integer id;
 
     @Column(name = "college_id", nullable = false)
+    @JsonAlias({"college_id"})
     private Integer collegeId;
 
     @Column(nullable = false, length = 100)

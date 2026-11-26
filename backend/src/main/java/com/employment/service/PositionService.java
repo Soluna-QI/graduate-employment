@@ -7,6 +7,7 @@ import com.employment.repository.CompanyRepository;
 import com.employment.repository.PositionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -21,24 +22,24 @@ public class PositionService {
     @Autowired
     private CompanyRepository companyRepository;
 
-    // 创建职位
+    // Create a position
     public Position createPosition(Position position) {
         return positionRepository.save(position);
     }
 
-    // 获取所有职位（包含公司名称）
+    // List all positions enriched with company names
     public List<PositionDTO> getAllPositionsWithCompany() {
         return searchPositions(null, null, null);
     }
 
-    // 搜索职位（包含公司名称）
+    // Search positions by keyword, location, and job type
     public List<PositionDTO> searchPositions(String keyword, String location, String jobType) {
         List<Position> positions = positionRepository.findAll();
         List<Company> companies = companyRepository.findAll();
 
         System.out.println("搜索前职位总数: " + positions.size());
 
-        // 过滤职位
+        // Apply filters
         if (keyword != null && !keyword.trim().isEmpty()) {
             String keywordLower = keyword.trim().toLowerCase();
             positions = positions.stream()
@@ -63,11 +64,11 @@ public class PositionService {
 
         System.out.println("过滤后职位数量: " + positions.size());
 
-        // 创建公司ID到公司名称的映射
+        // Build company ID -> name lookup map
         Map<Integer, String> companyMap = companies.stream()
                 .collect(Collectors.toMap(Company::getId, Company::getCompanyName));
 
-        // 转换为DTO并设置company_name
+        // Convert to DTOs with company_name populated
         List<PositionDTO> dtoList = new ArrayList<>();
         for (Position position : positions) {
             PositionDTO dto = convertToDTO(position);
@@ -78,12 +79,12 @@ public class PositionService {
         return dtoList;
     }
 
-    // 获取所有职位（原始方法）
+    // List raw Position entities
     public List<Position> getAllPositions() {
         return positionRepository.findAll();
     }
 
-    // 转换Position到PositionDTO
+    // Map Position entity to PositionDTO
     private PositionDTO convertToDTO(Position position) {
         PositionDTO dto = new PositionDTO();
         dto.setId(position.getId());
@@ -102,13 +103,13 @@ public class PositionService {
         return dto;
     }
 
-    // 根据ID获取职位
+    // Get Position by ID
     public Position getPositionById(Integer id) {
         return positionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("职位不存在"));
     }
 
-    // 根据ID获取职位（包含公司名称）
+    // Get PositionDTO with company name by ID
     public PositionDTO getPositionWithCompanyById(Integer id) {
         Position position = getPositionById(id);
         PositionDTO dto = convertToDTO(position);
@@ -122,12 +123,12 @@ public class PositionService {
         return dto;
     }
 
-    // 根据企业ID获取职位
+    // List positions by company ID
     public List<Position> getPositionsByCompanyId(Integer companyId) {
         return positionRepository.findByCompanyId(companyId);
     }
 
-    // 更新职位
+    // Update a position
     public Position updatePosition(Integer id, Position position) {
         Position existingPosition = getPositionById(id);
         if (position.getPositionName() != null) existingPosition.setPositionName(position.getPositionName());
@@ -142,7 +143,7 @@ public class PositionService {
         return positionRepository.save(existingPosition);
     }
 
-    // 删除职位
+    // Delete a position
     public void deletePosition(Integer id) {
         positionRepository.deleteById(id);
     }

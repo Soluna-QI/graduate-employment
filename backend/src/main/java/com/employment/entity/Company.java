@@ -22,6 +22,7 @@ public class Company {
     private String username;
 
     @Column(name = "password", nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @Column(name = "contact_person", length = 100)
@@ -49,7 +50,7 @@ public class Company {
 
     @Column(name = "audit_status", columnDefinition = "TINYINT DEFAULT 1")
     @JsonProperty("audit_status")
-    private Integer auditStatus = 0; // 0-待审核 1-已通过 2-已拒绝
+    private Integer auditStatus = 0; // 0: pending, 1: approved, 2: rejected
 
     @Column(name = "audit_remark", length = 500)
     @JsonProperty("audit_remark")

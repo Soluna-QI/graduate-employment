@@ -36,7 +36,7 @@
       </div>
     </header>
 
-    <!-- 页面标题区域 -->
+    <!-- Page Header Section -->
     <div class="page-header animate-fade-in">
       <div class="header-content">
         <h1>
@@ -48,7 +48,7 @@
     </div>
 
     <div class="content">
-      <!-- 分类筛选 -->
+      <!-- Category Filter -->
       <div class="filter-section animate-slide-up">
         <div class="filter-tabs">
           <button
@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <!-- 信息列表 -->
+      <!-- Information List -->
       <div v-if="loading" class="loading animate-fade-in">
         <div class="spinner"></div>
         <p>加载中...</p>
@@ -122,21 +122,39 @@
         </div>
       </div>
     </div>
+
+    <!-- Detail Modal -->
+    <div v-if="showDetail && selectedInfo" class="modal-overlay" @click="closeDetail">
+      <div class="modal-content" @click.stop>
+        <button class="modal-close" @click="closeDetail">✕</button>
+        <span class="modal-tag">{{ selectedInfo.infoType || '行业动态' }}</span>
+        <h2 class="modal-title">{{ selectedInfo.title }}</h2>
+        <div class="modal-meta">
+          <span>👤 {{ selectedInfo.authorName || '管理员' }}</span>
+          <span>📅 {{ formatDate(selectedInfo.createdAt) }}</span>
+          <span>👁️ {{ selectedInfo.viewCount || 0 }} 阅读</span>
+        </div>
+        <div class="modal-body">{{ selectedInfo.content }}</div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { employmentInfoApi } from '../api'
 
 const router = useRouter()
+const route = useRoute()
 
 const loading = ref(false)
 const infoList = ref([])
 const searchKeyword = ref('')
 const activeCategory = ref('all')
 const userInfo = ref(null)
+const showDetail = ref(false)
+const selectedInfo = ref(null)
 
 const categories = [
   { value: 'all', label: '全部', icon: '📋' },
@@ -180,6 +198,9 @@ const filteredList = computed(() => {
 onMounted(() => {
   loadUserInfo()
   loadInfoList()
+  if (route.params.id) {
+    viewDetail(Number(route.params.id))
+  }
 })
 
 const loadUserInfo = () => {
@@ -204,16 +225,30 @@ const loadInfoList = async () => {
 }
 
 const handleSearch = () => {
-  // 搜索逻辑通过computed实现
+  // Filtering is handled via computed property
 }
 
-const viewDetail = (id) => {
-  router.push(`/employment-info/${id}`)
+const viewDetail = async (id) => {
+  try {
+    const res = await employmentInfoApi.getById(id)
+    if (res.success && res.data) {
+      selectedInfo.value = res.data
+      showDetail.value = true
+    }
+  } catch (err) {
+    console.error('加载就业信息详情失败:', err)
+  }
+}
+
+const closeDetail = () => {
+  showDetail.value = false
+  selectedInfo.value = null
 }
 
 const logout = () => {
   localStorage.removeItem('userInfo')
   localStorage.removeItem('userType')
+  localStorage.removeItem('token')
   router.push('/')
 }
 
@@ -674,7 +709,7 @@ const getTypeClass = (type) => {
   font-size: 14px;
 }
 
-/* 动画 */
+/* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
@@ -740,5 +775,72 @@ const getTypeClass = (type) => {
   .info-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: #f1f5f9;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.modal-meta {
+  display: flex;
+  gap: 18px;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-body {
+  color: #334155;
+  line-height: 1.8;
+  white-space: pre-wrap;
 }
 </style>

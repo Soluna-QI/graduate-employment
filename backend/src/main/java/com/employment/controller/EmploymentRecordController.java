@@ -2,13 +2,14 @@ package com.employment.controller;
 
 import com.employment.entity.EmploymentRecord;
 import com.employment.repository.EmploymentRecordRepository;
+import com.employment.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/employment-records")
@@ -17,6 +18,9 @@ public class EmploymentRecordController {
 
     @Autowired
     private EmploymentRecordRepository employmentRecordRepository;
+
+    @Autowired
+    private StudentRepository studentRepository;
 
     @GetMapping("/student/{studentId}")
     public ResponseEntity<Map<String, Object>> getByStudent(@PathVariable Integer studentId) {
@@ -46,7 +50,19 @@ public class EmploymentRecordController {
     public ResponseEntity<Map<String, Object>> create(@RequestBody EmploymentRecord record) {
         Map<String, Object> response = new HashMap<>();
         try {
+            if (record.getSignDate() == null) {
+                record.setSignDate(LocalDateTime.now());
+            }
+            if (record.getEmploymentStatus() == null) {
+                record.setEmploymentStatus(1);
+            }
             EmploymentRecord saved = employmentRecordRepository.save(record);
+            if (saved.getStudentId() != null) {
+                studentRepository.findById(saved.getStudentId()).ifPresent(student -> {
+                    student.setStatus(2);
+                    studentRepository.save(student);
+                });
+            }
             response.put("success", true);
             response.put("message", "记录成功");
             response.put("data", saved);

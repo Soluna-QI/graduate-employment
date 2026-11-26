@@ -48,7 +48,7 @@ const removeToast = (id) => {
   }
 }
 
-// 导出为全局方法
+// Export global helper method
 window.$toast = {
   success: (message, title = '成功') => addToast(message, 'success', title),
   error: (message, title = '错误') => addToast(message, 'error', title, 5000),

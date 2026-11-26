@@ -100,8 +100,15 @@ public class ClazzController {
                 return ResponseEntity.status(404).body(response);
             }
 
-            clazz.setId(id);
-            Clazz updatedClazz = clazzRepository.save(clazz);
+            if (clazz.getMajorId() != null) existingClazz.setMajorId(clazz.getMajorId());
+            if (clazz.getName() != null) existingClazz.setName(clazz.getName());
+            if (clazz.getCode() != null) existingClazz.setCode(clazz.getCode());
+            if (clazz.getGrade() != null) existingClazz.setGrade(clazz.getGrade());
+            if (clazz.getHeadTeacher() != null) existingClazz.setHeadTeacher(clazz.getHeadTeacher());
+            if (clazz.getPhone() != null) existingClazz.setPhone(clazz.getPhone());
+            if (clazz.getStudentCount() != null) existingClazz.setStudentCount(clazz.getStudentCount());
+            if (clazz.getStatus() != null) existingClazz.setStatus(clazz.getStatus());
+            Clazz updatedClazz = clazzRepository.save(existingClazz);
             response.put("success", true);
             response.put("message", "更新班级成功");
             response.put("data", updatedClazz);
